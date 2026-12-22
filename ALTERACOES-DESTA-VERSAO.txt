@@ -1,0 +1,21 @@
+BUNKER BHZ — ALTERAÇÕES DESTA VERSÃO
+Data: 22/12/2026
+
+SITE PÚBLICO
+- Criada a página politica-de-cancelamento.html.
+- Adicionado link para a política no rodapé, no FAQ e no bloco de condições do pré-agendamento.
+- Incluída confirmação obrigatória de leitura e concordância antes de enviar o pré-agendamento demonstrativo.
+- O aceite guarda data/hora, versão da política e sala selecionada no armazenamento local.
+- Política de Privacidade e sitemap atualizados.
+
+BUNKER CONTROL — PROTÓTIPO LOCAL
+- Adicionado quadro com as regras de cancelamento da Sala 01 e Sala 02.
+- A agenda administrativa sinaliza o limite para cancelamento gratuito.
+- A ação de cancelar identifica se o pedido está dentro ou fora do prazo sem custo.
+- Não é calculada taxa para cancelamento tardio, pois não há percentual ou valor confirmado.
+- Adicionada ação para registrar não comparecimento; somente na Sala 02 o protótipo calcula 50% do valor da reserva.
+- A tabela mostra se a política foi aceita pelo cliente ou se o lançamento foi manual/antigo.
+- A liberação de bloqueios foi separada do cancelamento de reservas.
+
+IMPORTANTE
+Este pacote contém o site e o protótipo administrativo local embutido na página. Não contém o Worker Cloudflare, o banco D1 nem a versão implantada do painel /admin/. As alterações no backend serão feitas na próxima etapa, após validar o protótipo.

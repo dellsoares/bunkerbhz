@@ -5,7 +5,8 @@ ARQUIVOS PRINCIPAIS
 - intro-bunker.mp4: abertura otimizada em H.264, mantendo 1280 × 720 e áudio.
 - intro-poster.webp: imagem exibida enquanto a abertura carrega.
 - assets/: imagens do site, pôster e vídeo da montagem da sala, além das dez capas horizontais das playlists em WebP.
-- politica-de-privacidade.html: política de privacidade.
+- politica-de-cancelamento.html: prazos e condições de cancelamento por sala.
+- politica-de-privacidade.html: política de privacidade, incluindo o registro local do aceite.
 - politica-de-cookies.html: política de cookies e tecnologias de armazenamento.
 - politicas.css: identidade visual compartilhada pelas páginas legais.
 - robots.txt e sitemap.xml: rastreamento e indexação.
@@ -13,7 +14,7 @@ ARQUIVOS PRINCIPAIS
 
 O QUE FOI OTIMIZADO
 - Os arquivos de imagem e o vídeo da sala deixaram de ficar embutidos em Base64 no index.html.
-- O HTML principal foi reduzido de aproximadamente 1,49 MB para aproximadamente 133 KB.
+- O HTML principal permanece separado dos arquivos de mídia e tem aproximadamente 168 KB após a inclusão da política de cancelamento e dos novos recursos demonstrativos do Bunker Control.
 - O vídeo de montagem da sala agora é carregado somente quando se aproxima da área visível e pausa quando sai da tela.
 - O vídeo de abertura foi mantido, recompactado e continua com opção de ativar o som ou pular. Seu carregamento começa depois do primeiro quadro da página.
 - O vídeo de abertura não é baixado quando já foi visto na sessão ou quando o visitante prefere movimento reduzido.
@@ -26,7 +27,8 @@ O QUE FOI OTIMIZADO
 - O título principal do hero ganhou animação de entrada após o encerramento da abertura, respeitando a preferência por movimento reduzido.
 
 POLÍTICAS E PRIVACIDADE
-- As políticas descrevem o estado atual do site: o agendamento ainda é demonstrativo e os registros do formulário ficam apenas no armazenamento local do navegador. Também explicam o carregamento opcional dos players do Spotify.
+- As políticas descrevem o estado atual do site: o agendamento ainda é demonstrativo e os registros do formulário ficam apenas no armazenamento local do navegador. O pré-agendamento exige aceite da Política de Cancelamento e guarda localmente data/hora, versão e sala selecionada. Também explicam o carregamento opcional dos players do Spotify.
+- A Política de Cancelamento informa: Sala 1, cancelamento sem custo até 48 horas antes; Sala 2, até 24 horas antes; não comparecimento na Sala 2, cobrança de 50% do valor da reserva, paga diretamente ao estúdio. Não foi inventada taxa para cancelamento tardio nem cobrança por ausência na Sala 1.
 - Não foram incluídos Google Analytics, Meta Pixel, publicidade ou rastreadores.
 - O Google Fonts continua sendo solicitado externamente; isso está informado na Política de Privacidade.
 - Nenhum e-mail, telefone, CNPJ ou razão social foi inventado. A política informa o nome de divulgação e o endereço físico disponíveis no material recebido. Se o estúdio desejar, acrescente um canal eletrônico institucional para solicitações de privacidade antes da publicação definitiva.
@@ -40,6 +42,7 @@ COMO PUBLICAR NO GITHUB PAGES
 
 TESTES APÓS A PUBLICAÇÃO
 - https://dellsoares.github.io/bunkerbhz/
+- https://dellsoares.github.io/bunkerbhz/politica-de-cancelamento.html
 - https://dellsoares.github.io/bunkerbhz/politica-de-privacidade.html
 - https://dellsoares.github.io/bunkerbhz/politica-de-cookies.html
 - https://dellsoares.github.io/bunkerbhz/sitemap.xml
@@ -52,6 +55,7 @@ CONFIRA NO NAVEGADOR
 - O mapa só carrega depois da autorização.
 - Clique no ícone de play de qualquer playlist: sem consentimento do Spotify, as preferências são abertas; após autorizar, o player oficial aparece abaixo dos cards.
 - Teste a seção Playlists no desktop e no celular; confira também os links diretos de cada playlist.
+- Abra “Testar Bunker Control” no rodapé para conferir o protótipo local: prazos de cancelamento, registro do aceite, cancelamento dentro/fora do prazo e marcação de não comparecimento. Os dados continuam somente neste navegador; não há integração real com o Cloudflare/D1 neste pacote.
 
 SEO E DOMÍNIO PRÓPRIO
 O canonical e o sitemap continuam apontando para o endereço atual do GitHub Pages. Quando o domínio próprio for conectado, atualize os canonical das três páginas HTML, URLs Open Graph quando aplicável, robots.txt e sitemap.xml.

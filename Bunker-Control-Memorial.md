@@ -1,6 +1,6 @@
 # Bunker Control — memorial de desenvolvimento e retomada
 **Atualizado:** 22/12/2026 — pausa solicitada pelo usuário  
-**Status:** planejamento e pacote inicial preparados; implantação Cloudflare ainda não iniciada com sucesso.
+**Status:** site público e protótipo local atualizados; implantação Cloudflare ainda não iniciada com sucesso.
 
 ## 1. Estado do site público
 - Site: https://dellsoares.github.io/bunkerbhz/
@@ -45,6 +45,16 @@ Site e painel usarão a mesma API e o mesmo banco. Não haverá duas agendas. A 
 
 Horários informados: segunda, terça, quarta e sexta 09h–24h; quinta 09h–19h; sábado e domingo fechados. Fuso `America/Sao_Paulo`.
 
+### 4.1 Política de cancelamento — regras e lacunas confirmadas
+- Sala 1: cancelamento sem custo até 48 horas antes do início.
+- Sala 2: cancelamento sem custo até 24 horas antes do início.
+- Sala 2: não comparecimento gera cobrança de 50% do valor da reserva, paga diretamente ao estúdio.
+- Sala 1: não há regra de cobrança por não comparecimento informada; não presumir taxa.
+- Cancelamento depois do prazo gratuito: não foi informado valor ou percentual. O sistema deve sinalizar que o prazo terminou, sem calcular ou lançar cobrança automática, e orientar confirmação direta com o estúdio.
+- Reembolso/devolução e remarcação: condições ainda não informadas; não inventar regras.
+- O prazo deve ser calculado em relação ao horário de início da reserva, usando o fuso `America/Sao_Paulo`.
+- No pré-agendamento, o cliente deve marcar que leu e aceita a política da sala selecionada. Registrar data/hora, versão da política e sala aplicável.
+
 Pedidos pendentes da Sala 1 ocupam o horário enquanto aguardam confirmação. A expiração deve ocorrer em até 12h e nunca depois do início do ensaio. A Sala 2 é confirmada imediatamente. Estado da reserva e estado do pagamento são separados; pagamento não será integrado agora.
 
 ## 5. Primeira fundação técnica preparada
@@ -64,6 +74,9 @@ Arquivos principais:
 ### Estrutura D1 preparada
 - Salas e horários.
 - Reservas e bloqueios.
+- Registro do aceite da política por reserva: `policy_accepted_at`, `policy_version` e `policy_room_id` (ou campos equivalentes).
+- Registro de cancelamento: `cancelled_at` e indicador se ocorreu dentro do prazo gratuito; não criar valor de multa automática para cancelamento tardio sem regra aprovada.
+- Registro de não comparecimento: `no_show_at` e valor de referência da cobrança somente para Sala 2, equivalente a 50% da reserva.
 - `occupied_slots`, com chave única por sala/data/hora.
 - Cupons e resgates, com validação de limite de uso no banco.
 - Histórico de operações.
@@ -97,7 +110,9 @@ Arquivos principais:
 - Login MASTER.
 - Agenda diária.
 - Reservas pendentes, confirmadas e bloqueios.
-- Confirmar, rejeitar e cancelar reservas.
+- Confirmar, rejeitar e cancelar reservas, exibindo o prazo gratuito de cada sala.
+- Registrar não comparecimento; para Sala 2, mostrar 50% do valor da reserva como cobrança direta ao estúdio; para Sala 1, não presumir cobrança.
+- Consultar a política de cancelamento e o registro de aceite do cliente.
 - Lançamento manual.
 - Bloqueio de uma ou das duas salas.
 - Criar/ativar/desativar cupons.
@@ -148,3 +163,27 @@ Não usar o instalador do primeiro ZIP. Também não seguir o arquivo antigo `Bu
 
 ## 10. Regra de atualização
 Atualizar este memorial a cada etapa com arquivos, migrações, endpoints, deploy, testes, resultados e próxima ação. Nunca registrar senhas, tokens, certificados ou secrets.
+
+
+## 11. Atualização do protótipo público — 22/12/2026
+O pacote público recebido (`bunkerbhz-atualizacao-completa-corrigida.zip`) foi adaptado sem substituir a identidade visual nem remover os recursos existentes.
+
+### Site público
+- Criada a página `politica-de-cancelamento.html`, seguindo a identidade visual das páginas legais existentes.
+- Link da política incluído no rodapé, no FAQ e no bloco de condições do pré-agendamento.
+- O formulário exige aceite explícito da política aplicável à sala escolhida.
+- O pré-agendamento registra localmente `policyAccepted`, `policyAcceptedAt`, `policyVersion`, `policyRoom` e a origem do registro.
+- A Política de Privacidade foi atualizada para explicar esse armazenamento local.
+- O sitemap foi atualizado com a nova página.
+
+### Protótipo Bunker Control
+- O protótipo de demonstração embutido em `index.html` agora exibe as regras das duas salas.
+- A tabela sinaliza a data/hora limite para cancelamento sem custo e registra se o cancelamento ocorreu dentro ou fora desse prazo.
+- Cancelamentos após o prazo não geram multa automática, pois não há valor ou percentual informado para essa hipótese.
+- Incluído o comando para registrar não comparecimento. Na Sala 2, o protótipo calcula 50% do valor de referência da reserva; na Sala 1, não atribui cobrança.
+- A tabela identifica se houve aceite da política, se o lançamento foi manual ou se pertence a registros antigos sem aceite registrado.
+- A liberação de bloqueios é separada do cancelamento de reservas.
+- O protótipo continua sendo local, baseado no armazenamento do navegador. Não é o painel Cloudflare em produção e não sincroniza reservas com o site ou com um banco remoto.
+
+### Próxima implementação no Cloudflare
+Ao retomar o desenvolvimento do Worker/D1, migrar as regras para o servidor e armazenar os campos de aceite, cancelamento e não comparecimento no banco. O servidor deverá ser a fonte oficial para calcular prazos e validar ações; a interface não poderá decidir sozinha valores de cobrança. Antes de ativar reservas reais, o Bunker deverá confirmar as regras ainda não definidas: cancelamento após o prazo gratuito, no-show da Sala 1, remarcação e reembolso.
