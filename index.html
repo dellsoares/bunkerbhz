@@ -162,7 +162,7 @@ body.bunker-intro-lock{overflow:hidden}
 @media(max-width:640px){.bunker-intro__top{align-items:flex-start}.bunker-intro__actions{gap:6px}.bunker-intro__button{font-size:.68rem;padding:10px 9px}.bunker-intro__brand{font-size:1.08rem}.bunker-intro__shade{background:linear-gradient(0deg,rgba(5,10,7,.8),rgba(5,10,7,.12) 55%,rgba(5,10,7,.42))}}
 @media(prefers-reduced-motion:reduce){.bunker-intro,.bunker-intro__button{transition:none!important}}
 </style>
-<link rel="preload" as="image" href="./assets/media-bce9b2737f7e.webp" fetchpriority="high"/><link rel="preload" as="image" href="./intro-poster.webp" fetchpriority="high"/><style id="bunker-privacy-styles">
+<link as="image" fetchpriority="high" href="./assets/media-bce9b2737f7e.webp" rel="preload"/><link as="image" fetchpriority="high" href="./intro-poster.webp" rel="preload"/><style id="bunker-privacy-styles">
 .footer-legal{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(196,244,119,.18)}
 .footer-legal a,.footer-cookie-settings{color:#cbd8c5;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .footer-cookie-settings{border:0;background:transparent;padding:0;cursor:pointer;font:inherit}
@@ -197,6 +197,100 @@ body.bunker-intro-lock{overflow:hidden}
 .cookie-settings__actions{margin:20px 0 12px}
 @media(max-width:760px){.cookie-consent{left:10px;right:10px;bottom:10px;width:calc(100% - 20px);padding:16px;display:block}.cookie-consent__actions{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}.cookie-consent__actions .cookie-btn--primary{grid-column:1/-1;grid-row:1}.cookie-consent__actions .cookie-btn{width:100%}.map-consent-placeholder{min-height:320px}.cookie-settings__panel{padding:24px 20px}.footer-legal{gap:10px 16px}}
 @media(prefers-reduced-motion:reduce){.cookie-btn{transition:none!important}}
+</style><style id="bunker-playlists-mel-motion">
+/* BUNKER BHZ — Mel em destaque, playlists e movimento de abertura */
+.hero-title{transform-origin:left center}
+.hero-title.is-animated{animation:bunkerHeroReveal 1.05s cubic-bezier(.18,.72,.22,1) both}
+.hero-title.is-animated .accent{display:inline-block;animation:bunkerAccentPulse 3.6s ease-in-out 1s infinite alternate}
+@keyframes bunkerHeroReveal{0%{opacity:0;transform:translate3d(0,24px,0);filter:blur(7px)}70%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes bunkerAccentPulse{0%,100%{text-shadow:0 0 0 rgba(196,244,119,0)}50%{text-shadow:0 0 18px rgba(196,244,119,.28)}}
+
+.mel-feature{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr);align-items:center;gap:34px;width:min(900px,100%);margin:34px auto 0;padding:24px 30px;border:1px solid rgba(126,169,109,.28);border-radius:24px;background:linear-gradient(110deg,rgba(28,43,32,.96),rgba(15,22,17,.96));box-shadow:0 20px 44px rgba(0,0,0,.22);overflow:hidden}
+.mel-feature:before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,#c5ef6d,transparent);opacity:.9}
+.mel-feature__photo{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:1/1;max-width:340px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.mel-feature__photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mel-feature:hover .mel-feature__photo img{transform:scale(1.035)}
+.mel-feature__photo-tag{position:absolute;left:14px;bottom:14px;padding:7px 11px;border:1px solid rgba(196,244,119,.35);border-radius:7px;background:rgba(8,14,10,.82);color:#e7efdf;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.mel-feature__copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:8px 4px}
+.mel-feature__copy h3{font-family:var(--head);font-size:clamp(2rem,3.1vw,3.15rem);line-height:.98;text-transform:uppercase;color:#f2f0e7;max-width:560px}
+.mel-feature__copy p{max-width:560px;color:#c1cbbf;font-size:1.02rem;line-height:1.7}
+.mel-feature__signature{display:inline-flex;align-items:center;gap:10px;color:#c5ef6d;font-size:.86rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.mel-feature__signature:before{content:"";width:34px;height:1px;background:#c5ef6d}
+.mel-feature__orbit{position:absolute;right:24px;top:14px;color:rgba(196,244,119,.12);font-size:5rem;line-height:1;pointer-events:none}
+
+.playlists-section{position:relative;padding:86px 0 94px;background:radial-gradient(ellipse at 50% 0,rgba(91,132,88,.12),transparent 55%),linear-gradient(180deg,rgba(13,20,15,.55),rgba(16,23,19,.96))}
+.playlists-top{margin-bottom:28px;align-items:end}
+.playlists-top h2{max-width:760px}
+.playlists-top>p{max-width:300px;color:#b7c1b6}
+.playlists-eyebrow{display:flex;align-items:center;gap:10px}
+.spotify-mark{display:inline-flex;width:30px;height:30px;color:#c5ef6d;flex:0 0 30px}
+.spotify-mark svg{width:100%;height:100%}
+.playlist-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.playlist-card{min-width:0;overflow:hidden;border:1px solid rgba(126,169,109,.22);border-radius:17px;background:linear-gradient(180deg,#18221c,#101713);box-shadow:0 14px 28px rgba(0,0,0,.18);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.playlist-card:hover{transform:translateY(-4px);border-color:rgba(196,244,119,.52);box-shadow:0 18px 34px rgba(0,0,0,.28)}
+.playlist-card__cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b100d}
+.playlist-card__cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(5,10,7,.34))}
+.playlist-card__cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.playlist-card:hover .playlist-card__cover img{transform:scale(1.045)}
+.playlist-card__index{position:absolute;z-index:1;right:10px;top:10px;padding:4px 7px;border:1px solid rgba(196,244,119,.25);border-radius:5px;background:rgba(8,14,10,.72);color:#d5e3ce;font-size:.68rem;font-weight:700;letter-spacing:.1em}
+.playlist-card__body{padding:13px 13px 14px}
+.playlist-card__body h3{margin:0 0 4px;font-family:var(--head);font-size:clamp(1.12rem,1.3vw,1.42rem);line-height:1.05;letter-spacing:.01em;text-transform:none;color:#f1f0e8}
+.playlist-card__body p{min-height:2.5em;margin:0 0 12px;color:#aeb9ad;font-size:.78rem;line-height:1.45}
+.playlist-card__actions{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:30px}
+.playlist-play{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;min-height:28px;padding:0;border:1px solid rgba(196,244,119,.32);border-radius:50%;background:rgba(126,169,109,.12);color:#eaf2e4;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.playlist-play:hover{background:rgba(126,169,109,.24);border-color:#c5ef6d}.playlist-card.is-active .playlist-play{background:#c5ef6d;border-color:#c5ef6d}.playlist-card.is-active .playlist-play__icon{background:#101713;color:#c5ef6d}
+.playlist-play__icon{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#c5ef6d;color:#101713;font-size:.55rem;line-height:1;padding-left:1px}
+.playlist-wave{display:flex;align-items:center;justify-content:center;gap:2px;flex:1;height:22px;min-width:18px;opacity:.62;overflow:hidden}.playlist-wave i{display:block;width:2px;min-width:2px;height:5px;border-radius:2px;background:#8ba18a}.playlist-wave i:nth-child(3n){height:10px}.playlist-wave i:nth-child(4n){height:15px}.playlist-wave i:nth-child(5n){height:7px}.playlist-wave i:nth-child(7n){height:12px}.playlist-card.is-active .playlist-wave i{animation:playlistWave .85s ease-in-out infinite alternate}.playlist-card.is-active .playlist-wave i:nth-child(2n){animation-delay:.2s}.playlist-card.is-active .playlist-wave i:nth-child(3n){animation-delay:.4s}@keyframes playlistWave{to{transform:scaleY(.35);background:#c5ef6d}}.playlist-external{color:#a9bd9e;font-size:.7rem;font-weight:700;white-space:nowrap;text-underline-offset:3px}
+.playlist-external:hover{color:#c5ef6d;text-decoration:underline}
+.playlist-note{margin:17px 0 0;color:#819081;font-size:.78rem;text-align:center}
+.playlist-player{width:min(760px,100%);margin:24px auto 0;padding:16px;border:1px solid rgba(196,244,119,.26);border-radius:16px;background:linear-gradient(180deg,#1a261e,#101713);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.playlist-player[hidden]{display:none!important}
+.playlist-player__heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.playlist-player__heading>div{display:flex;flex-direction:column;gap:3px}
+.playlist-player__heading .eyebrow{margin:0;color:#a8c69a;font-size:.7rem}
+.playlist-player__heading strong{color:#f3f2e9;font-family:var(--head);font-size:1.4rem;line-height:1.1}
+.playlist-player__close{width:32px;height:32px;border:1px solid rgba(196,244,119,.25);border-radius:7px;background:transparent;color:#dce7d7;font-size:1.35rem;cursor:pointer}
+.playlist-player__close:hover{background:rgba(196,244,119,.12)}
+.spotify-player-mount{width:100%;min-width:280px;overflow:hidden;border-radius:12px}
+.spotify-player-mount iframe{display:block;width:100%;min-width:280px;height:352px;border:0;border-radius:12px;background:#121212}
+
+@media(max-width:1150px){
+  .playlist-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mel-feature{width:min(820px,100%);grid-template-columns:minmax(220px,300px) minmax(0,1fr)}
+}
+@media(max-width:800px){
+  .mel-feature{grid-template-columns:minmax(0,1fr);width:100%;gap:20px;padding:18px;margin-top:26px}
+  .mel-feature__photo{width:min(100%,360px);margin:0 auto;aspect-ratio:4/3}
+  .mel-feature__copy{padding:0 2px;align-items:center;text-align:center}
+  .mel-feature__copy h3{font-size:2.2rem}
+  .mel-feature__copy p{font-size:.95rem}
+  .mel-feature__signature{justify-content:center}
+  .mel-feature__orbit{right:12px;top:10px;font-size:3.4rem}
+  .playlists-section{padding:64px 0 70px}
+  .playlists-top{display:block}
+  .playlists-top>p{margin-top:12px}
+  .playlist-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .playlist-card__body{padding:12px}
+  .playlist-card__body h3{font-size:1.25rem}
+}
+@media(max-width:560px){
+  .playlist-grid{grid-template-columns:1fr;gap:14px}
+  .playlist-card{display:block}
+  .playlist-card__cover{height:auto;min-height:0;aspect-ratio:16/9}
+  .playlist-card__cover img{height:100%;object-fit:cover}
+  .playlist-card__body{display:flex;flex-direction:column;justify-content:center;padding:12px 13px}
+  .playlist-card__body p{min-height:0;margin-bottom:9px}
+  .playlist-card__actions{margin-top:auto}
+  .playlist-play{width:28px;height:28px;min-height:28px;padding:0;font-size:.73rem}
+  .playlist-external{font-size:.68rem}
+  .playlist-player{padding:12px}
+  .mel-feature__copy h3{font-size:1.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-title.is-animated,.hero-title.is-animated .accent{animation:none!important}
+  .playlist-card,.playlist-card__cover img,.mel-feature__photo img{transition:none!important}.playlist-wave i{animation:none!important}
+  .playlist-card:hover{transform:none}
+}
 </style></head><body><div aria-label="Abertura do Bunker BHZ" aria-modal="true" class="bunker-intro" hidden="" id="bunkerIntro" role="dialog">
 <video aria-label="Vídeo de abertura do Bunker BHZ" class="bunker-intro__video" id="bunkerIntroVideo" muted="" playsinline="" poster="./intro-poster.webp" preload="none">
 <source src="./intro-bunker.mp4" type="video/mp4"/>
@@ -213,7 +307,7 @@ body.bunker-intro-lock{overflow:hidden}
 <span class="bunker-intro__eyebrow">O encontro entre você e sua música.</span>
 <div class="bunker-intro__progress"><span id="bunkerIntroProgress"></span></div>
 </div>
-</div><div aria-hidden="true" class="audio-progress"><span></span></div><div class="demo">PRÉVIA PARA TESTES · Agenda demonstrativa · Nenhuma reserva é enviada ao estúdio</div><div id="public"><header class="header"><div class="wrap"><a class="brand" href="#inicio"><img alt="Logo Bunker BHZ Studio" height="53" src="./assets/media-5e5584b4b44c.webp" width="46"/>BUNKER BHZ<br/>STUDIO</a><nav aria-label="Menu principal" class="nav"><a href="#salas">Salas</a><a href="#equipamentos">Equipamentos</a><a href="#estrutura">Por dentro</a><a href="#galeria">Galeria</a><a href="#local">Localização</a><a href="#faq">Dúvidas</a></nav><a class="btn" href="#agenda">Agendar ensaio</a></div></header><main id="inicio"><section class="hero" id="inicio"><div aria-hidden="true" class="hero-scrim"></div>
+</div><div aria-hidden="true" class="audio-progress"><span></span></div><div class="demo">PRÉVIA PARA TESTES · Agenda demonstrativa · Nenhuma reserva é enviada ao estúdio</div><div id="public"><header class="header"><div class="wrap"><a class="brand" href="#inicio"><img alt="Logo Bunker BHZ Studio" height="53" src="./assets/media-5e5584b4b44c.webp" width="46"/>BUNKER BHZ<br/>STUDIO</a><nav aria-label="Menu principal" class="nav"><a href="#salas">Salas</a><a href="#equipamentos">Equipamentos</a><a href="#estrutura">Por dentro</a><a href="#galeria">Galeria</a><a href="#playlists">Playlists</a><a href="#local">Localização</a><a href="#faq">Dúvidas</a></nav><a class="btn" href="#agenda">Agendar ensaio</a></div></header><main id="inicio"><section class="hero" id="inicio"><div aria-hidden="true" class="hero-scrim"></div>
 <div aria-hidden="true" class="hero-atmosphere"></div>
 <div class="wrap hero-content">
 <div aria-label="Logo Bunker BHZ Studio" class="hero-emblem">
@@ -222,7 +316,7 @@ body.bunker-intro-lock{overflow:hidden}
 <img alt="Logo Bunker BHZ Studio" fetchpriority="high" height="260" src="./assets/media-5e5584b4b44c.webp" width="260"/>
 </div>
 <div class="eyebrow">Bunker BHZ · Estúdio de ensaio em Belo Horizonte</div>
-<h1>O encontro entre<br/><span class="accent">você e sua música.</span></h1>
+<h1 class="hero-title">O encontro entre<br/><span class="accent">você e sua música.</span></h1>
 <p>Duas salas preparadas para receber sua banda, experimentar ideias e fazer o som acontecer.</p>
 <div class="hero-glass">
 <div class="glass-well"><span>02 salas de ensaio</span><strong>R$ 55/h</strong></div>
@@ -393,7 +487,7 @@ body.bunker-intro-lock{overflow:hidden}
 <strong>Um recorte do ambiente em movimento</strong>
 </div>
 <div class="video-shell">
-<video class="lazy-video" aria-label="Vídeo da montagem de uma sala do Bunker BHZ" loop="" muted="" playsinline="" data-poster="./assets/sala-montagem-poster.webp" preload="none">
+<video aria-label="Vídeo da montagem de uma sala do Bunker BHZ" class="lazy-video" data-poster="./assets/sala-montagem-poster.webp" loop="" muted="" playsinline="" preload="none">
 <source data-src="./assets/sala-montagem.webm" type="video/webm"/>
 </video>
 </div>
@@ -412,16 +506,19 @@ body.bunker-intro-lock{overflow:hidden}
 </div>
 </div>
 </article>
-<article class="mel-card">
-<img alt="Mel, a cachorra do Bunker, deitada no chão do estúdio" loading="lazy" src="./assets/media-30f716026093.webp"/>
-<div>
+</div>
+</div><article class="mel-feature" data-motion="" id="melFeature">
+<div class="mel-feature__photo">
+<img alt="Mel, a cachorra do Bunker BHZ, descansando no estúdio" decoding="async" height="768" loading="lazy" src="./assets/media-30f716026093.webp" width="768"/>
+
+</div>
+<div class="mel-feature__copy">
 <div class="eyebrow">Mel</div>
 <h3>A verdadeira dona da casa.</h3>
 <p>Ela está sempre por lá, todo mundo ama e ajuda a dar ao Bunker aquele clima acolhedor que não se compra com equipamento.</p>
 </div>
+<div aria-hidden="true" class="mel-feature__orbit">✳</div>
 </article>
-</div>
-</div>
 </div>
 </section>
 <section class="recording" id="gravacao"><div class="wrap">
@@ -431,20 +528,157 @@ body.bunker-intro-lock{overflow:hidden}
 <p>O Bunker BHZ é um estúdio de ensaio em Belo Horizonte, preparado para bandas e artistas. Se a ideia é registrar o próprio ensaio, consulte a equipe antes: a montagem e os equipamentos de gravação ficam sob responsabilidade da banda e precisam caber no período reservado. O Bunker não anuncia serviços de gravação profissional, mixagem ou masterização.</p>
 </div>
 <a class="btn" href="#agenda">Agendar um ensaio</a>
-</div></section><section id="galeria"><div class="wrap"><div class="section-top"><div><div class="eyebrow">04 / Sem filtro</div><h2>Dentro da <span class="accent">fortaleza.</span></h2></div><p>Conheça o ambiente, os equipamentos e o espaço onde o som acontece.</p></div><div class="gallery"><button aria-label="Ampliar foto do estúdio"><img alt="Visão ampla do estúdio Bunker" loading="lazy" src="./assets/media-bce9b2737f7e.webp"/></button><button aria-label="Ampliar foto da bateria"><img alt="Bateria acústica no Bunker" loading="lazy" src="./assets/media-d56d66f22169.webp"/></button><button aria-label="Ampliar foto do amplificador"><img alt="Amplificador Marshall no Bunker" loading="lazy" src="./assets/media-d81f7df6dcd2.webp"/></button></div></div></section><section class="location" id="local"><div class="wrap">
+</div></section><section id="galeria"><div class="wrap"><div class="section-top"><div><div class="eyebrow">04 / Sem filtro</div><h2>Dentro da <span class="accent">fortaleza.</span></h2></div><p>Conheça o ambiente, os equipamentos e o espaço onde o som acontece.</p></div><div class="gallery"><button aria-label="Ampliar foto do estúdio"><img alt="Visão ampla do estúdio Bunker" loading="lazy" src="./assets/media-bce9b2737f7e.webp"/></button><button aria-label="Ampliar foto da bateria"><img alt="Bateria acústica no Bunker" loading="lazy" src="./assets/media-d56d66f22169.webp"/></button><button aria-label="Ampliar foto do amplificador"><img alt="Amplificador Marshall no Bunker" loading="lazy" src="./assets/media-d81f7df6dcd2.webp"/></button></div></div></section><section class="playlists-section" id="playlists">
+<div class="wrap">
+<div class="section-top playlists-top" data-motion="">
+<div>
+<div class="eyebrow playlists-eyebrow">
+<span aria-hidden="true" class="spotify-mark">
+<svg focusable="false" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="currentColor" r="11"></circle><path d="M5.2 9.2c4.7-1.4 9.5-.8 13.2 1.3M6.1 12.3c3.9-1.1 8-.6 11.1 1.1M7 15.3c3.1-.8 6.3-.4 8.9.9" fill="none" stroke="#101713" stroke-linecap="round" stroke-width="1.7"></path></svg>
+</span>
+          A trilha sonora do Bunker
+        </div>
+<h2>Por aqui, <span class="accent">sempre no play.</span></h2>
+</div>
+<p>Uma seleção de quem vive a música.</p>
+</div>
+<div class="playlist-grid">
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Guitarra semiacústica e microfone vintage sob luz âmbar" decoding="async" height="675" loading="lazy" src="./assets/playlist-blues-rock.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">01</span>
+</div>
+<div class="playlist-card__body">
+<h3>Blues Rock</h3>
+<p>De tudo, um muito</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="7IgsnKQRz6P7Z18dOeA8Cc" data-playlist-title="Blues Rock" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/7IgsnKQRz6P7Z18dOeA8Cc" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Baixista no palco em atmosfera de rock" decoding="async" height="675" loading="lazy" src="./assets/playlist-ze-pelin.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">02</span>
+</div>
+<div class="playlist-card__body">
+<h3>Zé Pelin</h3>
+<p>Chumbo pesado e melódico</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="56GRb7yILM11Xt89Vf8bXE" data-playlist-title="Zé Pelin" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/56GRb7yILM11Xt89Vf8bXE" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Bateria em ambiente escuro de ensaio" decoding="async" height="675" loading="lazy" src="./assets/playlist-sabas.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">03</span>
+</div>
+<div class="playlist-card__body">
+<h3>Sabá(s)</h3>
+<p>Todas as fases dos maiores do metal</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="3HYk7vwZqqHakI46IrsIPp" data-playlist-title="Sabá(s)" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/3HYk7vwZqqHakI46IrsIPp" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Disco de vinil e braço de toca-discos" decoding="async" height="675" loading="lazy" src="./assets/playlist-osteoporock.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">04</span>
+</div>
+<div class="playlist-card__body">
+<h3>Osteoporock</h3>
+<p>Pra desempoeirar o vinil</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="2tVVVZn62y4J6Q8O663NsK" data-playlist-title="Osteoporock" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/2tVVVZn62y4J6Q8O663NsK" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Bateria e microfones em estúdio" decoding="async" height="675" loading="lazy" src="./assets/playlist-rock-brasil.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">05</span>
+</div>
+<div class="playlist-card__body">
+<h3>Rock Brasil</h3>
+<p>Do mainstream ao indie</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="2cY4SiVkN8rCf8pgehGeGw" data-playlist-title="Rock Brasil" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/2cY4SiVkN8rCf8pgehGeGw" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Amplificador de guitarra em ambiente escuro" decoding="async" height="675" loading="lazy" src="./assets/playlist-fucking-metal.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">06</span>
+</div>
+<div class="playlist-card__body">
+<h3>Fucking metal</h3>
+<p>Pesado pra caralho</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="1fnHDQSpynOsPrlM6o4OSB" data-playlist-title="Fucking metal" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/1fnHDQSpynOsPrlM6o4OSB" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Microfone vintage iluminado por luz âmbar" decoding="async" height="675" loading="lazy" src="./assets/playlist-motown-rnb.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">07</span>
+</div>
+<div class="playlist-card__body">
+<h3>Motown R'n'b'</h3>
+<p>Som e classe de preto</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="4zqwArLhmatQOJcPyByDl4" data-playlist-title="Motown R'n'b'" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/4zqwArLhmatQOJcPyByDl4" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Violão acústico sob a luz da fogueira" decoding="async" height="675" loading="lazy" src="./assets/playlist-folk-you.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">08</span>
+</div>
+<div class="playlist-card__body">
+<h3>Folk you</h3>
+<p>Pra ouvir no próximo luau</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="1C6mDoDOJa9u0QMToC5T4w" data-playlist-title="Folk you" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/1C6mDoDOJa9u0QMToC5T4w" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Detalhe das cordas de um contrabaixo" decoding="async" height="675" loading="lazy" src="./assets/playlist-baixarias.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">09</span>
+</div>
+<div class="playlist-card__body">
+<h3>Baixarias</h3>
+<p>Linhas intricadas de baixo</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="18dZh4vp9MWlrvS8rugE9M" data-playlist-title="Baixarias" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/18dZh4vp9MWlrvS8rugE9M" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+<article class="playlist-card" data-motion="">
+<div class="playlist-card__cover">
+<img alt="Ilustração psicodélica de flor e ondas sonoras" decoding="async" height="675" loading="lazy" src="./assets/playlist-mpb.webp" width="1200"/>
+<span aria-hidden="true" class="playlist-card__index">10</span>
+</div>
+<div class="playlist-card__body">
+<h3>MPB</h3>
+<p>Música psicodélica brasileira</p>
+<div class="playlist-card__actions"><button aria-label="Carregar player oficial do Spotify" class="playlist-play" data-playlist-id="4sA5MsS2Tlm05TGilimIGj" data-playlist-title="MPB" title="Carregar player oficial do Spotify" type="button"><span aria-hidden="true" class="playlist-play__icon">▶</span></button><span aria-hidden="true" class="playlist-wave"><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i><i class="wave-bar wave-bar-1"></i><i class="wave-bar wave-bar-2"></i><i class="wave-bar wave-bar-3"></i><i class="wave-bar wave-bar-4"></i><i class="wave-bar wave-bar-5"></i><i class="wave-bar wave-bar-6"></i></span><a aria-label="Abrir playlist no Spotify" class="playlist-external" href="https://open.spotify.com/playlist/4sA5MsS2Tlm05TGilimIGj" rel="noopener noreferrer" target="_blank">Spotify</a></div>
+</div>
+</article>
+</div><div aria-live="polite" class="playlist-player" hidden="" id="playlistPlayer">
+<div class="playlist-player__heading">
+<div>
+<span class="eyebrow">No play agora</span>
+<strong id="playlistPlayerTitle">Escolha uma playlist</strong>
+</div>
+<button aria-label="Fechar player" class="playlist-player__close" id="playlistPlayerClose" type="button">×</button>
+</div>
+<div class="spotify-player-mount" id="spotifyPlayerMount"></div>
+</div>
+<p class="playlist-note">Os players são carregados somente quando você escolhe ouvir. A reprodução é fornecida diretamente pelo Spotify.</p>
+</div>
+</section><section class="location" id="local"><div class="wrap">
 <div class="location-copy"><div class="eyebrow">Encontre o Bunker</div><h2>O som mora<br/><span class="accent">na Lagoinha.</span></h2>
 <p>Rua Comendador Nohme Salomão, 165<br/>Lagoinha · Belo Horizonte · MG<br/>CEP 31210-050</p>
 <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Comendador+Nohme+Salom%C3%A3o+165,+Lagoinha,+Belo+Horizonte,+MG,+31210-050" rel="noopener" target="_blank">Ver rota no Google Maps</a>
 <p class="location-note">Próximo ao transporte público. A Sala 1 conta com acesso sem escadas.</p>
 </div>
 <div class="map-frame"><div class="map-consent-placeholder" id="mapConsentPlaceholder">
-  <p><strong>Mapa do Google</strong><br/>Para exibir o mapa incorporado, permita o carregamento de conteúdo externo.</p>
-  <button class="btn" id="cookieAllowMap" type="button">Permitir e carregar mapa</button>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Comendador+Nohme+Salom%C3%A3o+165,+Lagoinha,+Belo+Horizonte,+MG,+31210-050" target="_blank" rel="noopener noreferrer">Abrir rota no Google Maps</a>
+<p><strong>Mapa do Google</strong><br/>Para exibir o mapa incorporado, permita o carregamento de conteúdo externo.</p>
+<button class="btn" id="cookieAllowMap" type="button">Permitir e carregar mapa</button>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Comendador+Nohme+Salom%C3%A3o+165,+Lagoinha,+Belo+Horizonte,+MG,+31210-050" rel="noopener noreferrer" target="_blank">Abrir rota no Google Maps</a>
 </div></div>
 </div></section><section class="faq" id="faq"><div class="wrap"><div class="faq-head"><div><div class="eyebrow">Antes de marcar o ensaio</div><h2>Informação clara.<br/><span class="accent">Som sem surpresa.</span></h2></div><p>Organizamos as dúvidas em cinco temas. Abra um tema e depois selecione a pergunta que deseja consultar.</p></div><div class="faq-topics"><details class="faq-topic"><summary><span class="faq-index">01</span><span>Reservas e horários</span><i aria-hidden="true">+</i></summary><div class="faq-questions"><details class="faq-question"><summary>Como faço uma reserva?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Escolha a sala, a data, a duração e um horário disponível. Neste protótipo, a solicitação é apenas demonstrativa; a integração real será feita com o painel administrativo.</p></div></details><details class="faq-question"><summary>Com quanto tempo de antecedência preciso reservar?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>As duas salas exigem pelo menos 2 horas de antecedência.</p></div></details><details class="faq-question"><summary>Qual é o horário de funcionamento?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Segunda, terça, quarta e sexta, das 09h às 00h. Quinta-feira, das 09h às 19h. Não há expediente informado para sábados e domingos.</p></div></details><details class="faq-question"><summary>Quanto tempo posso reservar?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sala 1: de 2 a 4 horas. Sala 2: de 1 a 4 horas.</p></div></details><details class="faq-question"><summary>Quando a reserva é confirmada?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sala 1: o estúdio confirma em até 12 horas. Sala 2: a reserva é confirmada na hora.</p></div></details><details class="faq-question"><summary>Posso reservar um horário fixo toda semana?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sim. O Bunker informa condições especiais para ensaios frequentes. Consulte a equipe para combinar a recorrência.</p></div></details></div></details><details class="faq-topic"><summary><span class="faq-index">02</span><span>Salas e equipamentos</span><i aria-hidden="true">+</i></summary><div class="faq-questions"><details class="faq-question"><summary>Quantas pessoas cabem em cada sala?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Cada sala recebe até 6 pessoas.</p></div></details><details class="faq-question"><summary>Quais equipamentos estão disponíveis?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Amplificadores Hartke, Marshall, Laney, Ashdown e Peavey, baterias Pearl e Mapex, caixas JBL e mesas Mackie e Zoom. Confira os modelos por sala no Arsenal sonoro.</p></div></details><details class="faq-question"><summary>O que devo levar para o ensaio?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Leve seus instrumentos pessoais e acessórios. A estrutura e os equipamentos disponíveis variam conforme a sala; consulte a lista antes de reservar.</p></div></details><details class="faq-question"><summary>Quais acessórios acompanham a bateria da Sala 1?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Banco, máquina de chimbal, três estantes para pratos, estante de caixa e pedal.</p></div></details><details class="faq-question"><summary>Posso levar convidados?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sim. Informe antecipadamente quantas pessoas estarão presentes, respeitando a capacidade máxima de cada sala.</p></div></details></div></details><details class="faq-topic"><summary><span class="faq-index">03</span><span>Preços e pagamentos</span><i aria-hidden="true">+</i></summary><div class="faq-questions"><details class="faq-question"><summary>Quanto custa ensaiar no Bunker?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>O valor informado é R$ 55 por hora em cada sala.</p></div></details><details class="faq-question"><summary>Como é feito o pagamento?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>O valor é calculado conforme a duração, a R$ 55 por hora em cada sala. Confirme diretamente com o Bunker a forma de pagamento.</p></div></details><details class="faq-question"><summary>Como calculo o valor total do ensaio?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Basta multiplicar a quantidade de horas por R$ 55. Por exemplo: 2 horas custam R$ 110; 3 horas, R$ 165; e 4 horas, R$ 220.</p></div></details><details class="faq-question"><summary>Há desconto para ensaios frequentes?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sim. O Bunker informa condições especiais para quem ensaia com frequência ou reserva períodos recorrentes.</p></div></details></div></details><details class="faq-topic"><summary><span class="faq-index">04</span><span>Estrutura e localização</span><i aria-hidden="true">+</i></summary><div class="faq-questions"><details class="faq-question"><summary>As salas têm ar-condicionado e isolamento acústico?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sim. As duas salas contam com ar-condicionado, isolamento e tratamento acústico.</p></div></details><details class="faq-question"><summary>Há Wi-Fi e sala de espera?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sim. O estúdio disponibiliza Wi-Fi, sala de espera ou descanso e área externa. A senha do Wi-Fi é fornecida na chegada.</p></div></details><details class="faq-question"><summary>Como chegar ao Bunker?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>O estúdio fica na Rua Comendador Nohme Salomão, 165, Lagoinha, Belo Horizonte – MG. O mapa desta página mostra a localização.</p></div></details><details class="faq-question"><summary>O estúdio tem estacionamento?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>O estúdio não possui estacionamento próprio. É possível estacionar em frente ao local, sem custo, conforme a disponibilidade de vagas.</p></div></details></div></details><details class="faq-topic"><summary><span class="faq-index">05</span><span>Regras, gravação e convivência</span><i aria-hidden="true">+</i></summary><div class="faq-questions"><details class="faq-question"><summary>O Bunker é um estúdio de gravação em BH?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>O foco do espaço é o ensaio musical. Para registrar o próprio ensaio, a banda pode levar seus equipamentos de gravação e fica responsável pela montagem, pelos testes e pelo tempo necessário. Consulte o Bunker antes para alinhar a estrutura.</p></div></details><details class="faq-question"><summary>Posso gravar meu ensaio com equipamento próprio?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sim. A banda é responsável por levar, montar e testar seus equipamentos de gravação. Reserve tempo suficiente para essa preparação.</p></div></details><details class="faq-question"><summary>Qual é a regra de cancelamento?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sala 1: cancelamento sem custo até 48 horas antes. Sala 2: cancelamento sem custo até 24 horas antes.</p></div></details><details class="faq-question"><summary>Existe cobrança por não comparecimento?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Na Sala 2, o não comparecimento gera cobrança de 50% do valor da reserva, paga diretamente ao estúdio.</p></div></details><details class="faq-question"><summary>Posso levar comida e bebida?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Sim, mas o consumo deve acontecer fora das salas de ensaio.</p></div></details><details class="faq-question"><summary>Há restrição de estilo musical?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Não. Bandas e artistas de todos os estilos musicais são bem-vindos.</p></div></details><details class="faq-question"><summary>É permitido fumar?<i aria-hidden="true">+</i></summary><div class="faq-answer"><p>Não é permitido fumar dentro das instalações. Há uma área externa para fumantes.</p></div></details></div></details></div></div></section><section class="closing"><div class="wrap"><div class="eyebrow">Bunker BHZ Studio</div><p>Dê espaço para sua música<br/><em>acontecer.</em></p><a class="btn" href="#agenda">Agendar meu ensaio</a></div></section></main><footer class="footer"><div class="wrap">
 <div class="footer-brand"><img alt="Bunker BHZ Studio" height="80" loading="lazy" src="./assets/media-5e5584b4b44c.webp" width="80"/><div><strong>Bunker BHZ Studio</strong><span>O encontro entre você e sua música.</span></div></div>
-<div class="footer-links"><a href="#salas">Salas</a><a href="#equipamentos">Equipamentos</a><a href="#agenda">Agendamento</a><a href="#local">Localização</a><a href="#faq">Perguntas frequentes</a></div>
+<div class="footer-links"><a href="#salas">Salas</a><a href="#equipamentos">Equipamentos</a><a href="#agenda">Agendamento</a><a href="#local">Localização</a><a href="#faq">Perguntas frequentes</a><a href="#playlists">Playlists</a></div>
 <div class="footer-legal">
 <a href="./politica-de-privacidade.html">Política de Privacidade</a>
 <a href="./politica-de-cookies.html">Política de Cookies</a>
@@ -511,7 +745,7 @@ renderSlots();renderAdmin();
   const targets=[
     '.bridge .wrap','.social-heading','.review-card','.room','.gear-card',
     '.booking .wrap>div','.formbox','.stats .stat','.inside-intro','.inside-item',
-    '.people-top','.video-card','.host-card','.mel-card','.recording .wrap',
+    '.people-top','.video-card','.host-card','.mel-feature','.playlists-top','.playlist-card','.recording .wrap',
     '.gallery button','.location-copy','.map-frame','.faq-head','.faq-topic','.closing .wrap'
   ];
   const nodes=[...new Set(targets.flatMap(sel=>Array.from(document.querySelectorAll(sel))))];
@@ -559,11 +793,12 @@ renderSlots();renderAdmin();
     video.pause();
     overlay.classList.add('is-leaving');
     document.body.classList.remove('bunker-intro-lock');
-    window.setTimeout(()=>{overlay.hidden=true;overlay.classList.remove('is-leaving')},680);
+    window.setTimeout(()=>{overlay.hidden=true;overlay.classList.remove('is-leaving');document.querySelector('.hero-title')?.classList.add('is-animated')},680);
   };
 
   if(alreadySeen||reduceMotion){
     overlay.hidden=true;
+    requestAnimationFrame(()=>document.querySelector('.hero-title')?.classList.add('is-animated'));
     return;
   }
 
@@ -592,49 +827,49 @@ renderSlots();renderAdmin();
   window.setTimeout(finish,18000);
 })();
 </script>
-
-
-<div class="cookie-consent" id="cookieConsent" hidden role="region" aria-label="Preferências de privacidade">
-  <div class="cookie-consent__copy">
-    <strong>Privacidade e cookies</strong>
-    <p>Usamos armazenamento local essencial para o funcionamento da demonstração. O mapa do Google é conteúdo externo e só será carregado se você permitir. Não usamos ferramentas de publicidade ou analytics nesta versão.</p>
-    <div class="cookie-consent__links">
-      <a href="./politica-de-privacidade.html">Política de Privacidade</a>
-      <a href="./politica-de-cookies.html">Política de Cookies</a>
-    </div>
-  </div>
-  <div class="cookie-consent__actions">
-    <button class="cookie-btn cookie-btn--ghost" id="cookieRejectOptional" type="button">Rejeitar opcionais</button>
-    <button class="cookie-btn cookie-btn--ghost" id="cookieOpenPreferences" type="button">Personalizar</button>
-    <button class="cookie-btn cookie-btn--primary" id="cookieAcceptAll" type="button">Permitir conteúdo externo</button>
-  </div>
+<div aria-label="Preferências de privacidade" class="cookie-consent" hidden="" id="cookieConsent" role="region">
+<div class="cookie-consent__copy">
+<strong>Privacidade e cookies</strong>
+<p>Usamos armazenamento local essencial para o funcionamento da demonstração. O mapa do Google e os players do Spotify só são carregados quando você permite. Não usamos ferramentas de publicidade ou analytics nesta versão.</p>
+<div class="cookie-consent__links">
+<a href="./politica-de-privacidade.html">Política de Privacidade</a>
+<a href="./politica-de-cookies.html">Política de Cookies</a>
 </div>
-
-<div class="cookie-settings" id="cookieSettings" hidden>
-  <div class="cookie-settings__backdrop" data-cookie-close></div>
-  <section class="cookie-settings__panel" role="dialog" aria-modal="true" aria-labelledby="cookieSettingsTitle">
-    <button class="cookie-settings__close" id="cookieCloseSettings" type="button" aria-label="Fechar preferências">×</button>
-    <p class="eyebrow">Controle de privacidade</p>
-    <h2 id="cookieSettingsTitle">Preferências de cookies</h2>
-    <p>Escolha se deseja permitir conteúdo externo. Os recursos essenciais de armazenamento do navegador permanecem ativos para que a demonstração e suas preferências funcionem.</p>
-    <div class="cookie-setting-row">
-      <div><strong>Armazenamento essencial</strong><span>Preferências básicas e funcionamento da demonstração. Sempre ativo.</span></div>
-      <span class="cookie-always-on">Sempre ativo</span>
-    </div>
-    <label class="cookie-setting-row cookie-setting-row--toggle" for="externalContentConsent">
-      <div><strong>Conteúdo externo — Google Maps</strong><span>Permite carregar o mapa incorporado. O Google poderá processar dados técnicos e usar tecnologias próprias.</span></div>
-      <input id="externalContentConsent" type="checkbox"/>
-    </label>
-    <div class="cookie-settings__actions">
-      <button class="cookie-btn cookie-btn--ghost" id="cookieCancelSettings" type="button">Cancelar</button>
-      <button class="cookie-btn cookie-btn--primary" id="cookieSaveSettings" type="button">Salvar preferências</button>
-    </div>
-    <a class="cookie-settings__policy" href="./politica-de-cookies.html">Saiba mais na Política de Cookies</a>
-  </section>
 </div>
-
-
-
+<div class="cookie-consent__actions">
+<button class="cookie-btn cookie-btn--ghost" id="cookieRejectOptional" type="button">Rejeitar opcionais</button>
+<button class="cookie-btn cookie-btn--ghost" id="cookieOpenPreferences" type="button">Personalizar</button>
+<button class="cookie-btn cookie-btn--primary" id="cookieAcceptAll" type="button">Permitir conteúdo externo</button>
+</div>
+</div>
+<div class="cookie-settings" hidden="" id="cookieSettings">
+<div class="cookie-settings__backdrop" data-cookie-close=""></div>
+<section aria-labelledby="cookieSettingsTitle" aria-modal="true" class="cookie-settings__panel" role="dialog">
+<button aria-label="Fechar preferências" class="cookie-settings__close" id="cookieCloseSettings" type="button">×</button>
+<p class="eyebrow">Escolha separadamente se deseja permitir o mapa do Google e os players do Spotify. Os recursos essenciais de armazenamento do navegador permanecem ativos para que a demonstração e suas preferências funcionem.</p>
+<h2 id="cookieSettingsTitle">Preferências de cookies</h2>
+<p>Escolha se deseja permitir conteúdo externo. Os recursos essenciais de armazenamento do navegador permanecem ativos para que a demonstração e suas preferências funcionem.</p>
+<div class="cookie-setting-row">
+<div><strong>Armazenamento essencial</strong><span>Preferências básicas e funcionamento da demonstração. Sempre ativo.</span></div>
+<span class="cookie-always-on">Sempre ativo</span>
+</div>
+<label class="cookie-setting-row cookie-setting-row--toggle" for="externalContentConsent">
+<div><strong>Conteúdo externo — Google Maps</strong><span>Permite carregar o mapa incorporado. O Google poderá processar dados técnicos e usar tecnologias próprias.</span></div>
+<input id="externalContentConsent" type="checkbox"/>
+</label>
+<label class="cookie-setting-row cookie-setting-row--toggle" for="spotifyContentConsent">
+<div>
+<strong>Conteúdo externo — Spotify</strong>
+<span>Permite carregar o player incorporado das playlists. O Spotify poderá receber dados técnicos da conexão e utilizar tecnologias próprias.</span>
+</div>
+<input id="spotifyContentConsent" type="checkbox"/>
+</label><div class="cookie-settings__actions">
+<button class="cookie-btn cookie-btn--ghost" id="cookieCancelSettings" type="button">Cancelar</button>
+<button class="cookie-btn cookie-btn--primary" id="cookieSaveSettings" type="button">Salvar preferências</button>
+</div>
+<a class="cookie-settings__policy" href="./politica-de-cookies.html">Saiba mais na Política de Cookies</a>
+</section>
+</div>
 <script id="bunker-lazy-video-controller">
 (()=>{
   const video=document.querySelector('.lazy-video');
@@ -666,19 +901,27 @@ renderSlots();renderAdmin();
   }
 })();
 </script>
-
-<script id="bunker-cookie-consent-controller">
-(()=>{
+<script id="bunker-cookie-consent-controller">(()=>{
   const storageKey='bunker-cookie-consent-v1';
   const banner=document.getElementById('cookieConsent');
   const settings=document.getElementById('cookieSettings');
-  const toggle=document.getElementById('externalContentConsent');
+  const mapToggle=document.getElementById('externalContentConsent');
+  const spotifyToggle=document.getElementById('spotifyContentConsent');
   const mapFrame=document.querySelector('.map-frame');
-  if(!banner||!settings||!toggle||!mapFrame)return;
+  if(!banner||!settings||!mapToggle||!spotifyToggle||!mapFrame)return;
+
   const mapSrc='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d21220.911170783198!2d-43.96416546605981!3d-19.90912140730203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa690aa6651f583%3A0xcfe1aaf836472c66!2sR.%20Comendador%20Nohme%20Salom%C3%A3o%2C%20165%20-%20Lagoinha%2C%20Belo%20Horizonte%20-%20MG%2C%2031210-050!5e0!3m2!1spt-BR!2sbr!4v1797906685285!5m2!1spt-BR!2sbr';
   const routeUrl='https://www.google.com/maps/search/?api=1&query=Rua+Comendador+Nohme+Salom%C3%A3o+165,+Lagoinha,+Belo+Horizonte,+MG,+31210-050';
   const read=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'null')}catch(e){return null}};
-  const current=read();
+  const normalise=value=>{
+    if(!value)return null;
+    return {
+      googleMaps:typeof value.googleMaps==='boolean'?value.googleMaps:!!value.externalContent,
+      spotify:!!value.spotify
+    };
+  };
+  const current=normalise(read());
+
   const renderMap=allowed=>{
     if(allowed){
       if(!mapFrame.querySelector('iframe')){
@@ -691,34 +934,114 @@ renderSlots();renderAdmin();
     }else{
       mapFrame.innerHTML='<div class="map-consent-placeholder" id="mapConsentPlaceholder"><p><strong>Mapa do Google</strong><br>Para exibir o mapa incorporado, permita o carregamento de conteúdo externo.</p><button class="btn" id="cookieAllowMap" type="button">Permitir e carregar mapa</button><a href="'+routeUrl+'" target="_blank" rel="noopener noreferrer">Abrir rota no Google Maps</a></div>';
       const allowMap=document.getElementById('cookieAllowMap');
-      if(allowMap)allowMap.addEventListener('click',()=>save(true));
+      if(allowMap)allowMap.addEventListener('click',()=>{
+        const saved=normalise(read())||{googleMaps:false,spotify:false};
+        save({googleMaps:true,spotify:saved.spotify});
+      });
     }
   };
-  const save=allowed=>{
-    const value={essential:true,externalContent:!!allowed,updatedAt:new Date().toISOString(),version:1};
+
+  const save=choices=>{
+    const value={
+      essential:true,
+      googleMaps:!!choices.googleMaps,
+      spotify:!!choices.spotify,
+      externalContent:!!choices.googleMaps,
+      updatedAt:new Date().toISOString(),
+      version:2
+    };
     try{localStorage.setItem(storageKey,JSON.stringify(value))}catch(e){}
-    renderMap(value.externalContent);banner.hidden=true;settings.hidden=true;
+    renderMap(value.googleMaps);
+    banner.hidden=true;settings.hidden=true;
+    window.dispatchEvent(new CustomEvent('bunker:consent-updated',{detail:value}));
   };
+
   const openSettings=()=>{
-    const value=read();
-    toggle.checked=!!(value&&value.externalContent);
+    const value=normalise(read())||{googleMaps:false,spotify:false};
+    mapToggle.checked=value.googleMaps;
+    spotifyToggle.checked=value.spotify;
     settings.hidden=false;
   };
+
   const closeSettings=()=>{
     settings.hidden=true;
     if(!read())banner.hidden=false;
   };
-  if(current){banner.hidden=true;renderMap(!!current.externalContent);}
+
+  if(current){banner.hidden=true;renderMap(current.googleMaps);}
   else{banner.hidden=false;renderMap(false);}
-  document.getElementById('cookieAcceptAll')?.addEventListener('click',()=>save(true));
-  document.getElementById('cookieRejectOptional')?.addEventListener('click',()=>save(false));
+
+  window.BunkerCookieConsent={
+    read:()=>normalise(read()),
+    isSpotifyAllowed:()=>{const value=normalise(read());return !!(value&&value.spotify);},
+    openSettings
+  };
+
+  document.getElementById('cookieAcceptAll')?.addEventListener('click',()=>save({googleMaps:true,spotify:true}));
+  document.getElementById('cookieRejectOptional')?.addEventListener('click',()=>save({googleMaps:false,spotify:false}));
   document.getElementById('cookieOpenPreferences')?.addEventListener('click',openSettings);
   document.getElementById('openCookieSettings')?.addEventListener('click',openSettings);
-  document.getElementById('cookieSaveSettings')?.addEventListener('click',()=>save(toggle.checked));
+  document.getElementById('cookieSaveSettings')?.addEventListener('click',()=>save({googleMaps:mapToggle.checked,spotify:spotifyToggle.checked}));
   document.getElementById('cookieCancelSettings')?.addEventListener('click',closeSettings);
   document.getElementById('cookieCloseSettings')?.addEventListener('click',closeSettings);
   settings.querySelector('[data-cookie-close]')?.addEventListener('click',closeSettings);
-})();
-</script>
+})();</script>
+<script>(()=>{
+  const cards=[...document.querySelectorAll('.playlist-play')];
+  const panel=document.getElementById('playlistPlayer');
+  const mount=document.getElementById('spotifyPlayerMount');
+  const title=document.getElementById('playlistPlayerTitle');
+  const close=document.getElementById('playlistPlayerClose');
+  if(!cards.length||!panel||!mount||!title)return;
 
-</body></html>
+  let pending=null;
+  const loadPlayer=(id,name,activeButton)=>{
+    if(!window.BunkerCookieConsent||!window.BunkerCookieConsent.isSpotifyAllowed()){
+      pending={id,name};
+      window.BunkerCookieConsent?.openSettings();
+      window.setTimeout(()=>document.getElementById('spotifyContentConsent')?.focus(),80);
+      return;
+    }
+    title.textContent=name;
+    cards.forEach(button=>button.closest('.playlist-card')?.classList.toggle('is-active',button===activeButton));
+    panel.hidden=false;
+    mount.replaceChildren();
+    const frame=document.createElement('iframe');
+    frame.src='https://open.spotify.com/embed/playlist/'+encodeURIComponent(id)+'?utm_source=generator&theme=0';
+    frame.title='Player do Spotify: '+name;
+    frame.width='100%';
+    frame.height='352';
+    frame.loading='lazy';
+    frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.style.border='0';
+    frame.style.borderRadius='12px';
+    mount.appendChild(frame);
+    panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  };
+
+  cards.forEach(button=>{
+    button.addEventListener('click',()=>{
+      loadPlayer(button.dataset.playlistId,button.dataset.playlistTitle,button);
+    });
+  });
+
+  window.addEventListener('bunker:consent-updated',event=>{
+    if(event.detail&&event.detail.spotify&&pending){
+      const next=pending;pending=null;const active=cards.find(button=>button.dataset.playlistId===next.id);
+      loadPlayer(next.id,next.name,active);
+    }else if(event.detail&&!event.detail.spotify){
+      pending=null;
+      mount.replaceChildren();
+      panel.hidden=true;
+    }
+  });
+
+  close?.addEventListener('click',()=>{
+    panel.hidden=true;
+    mount.replaceChildren();
+    cards.forEach(button=>button.closest('.playlist-card')?.classList.remove('is-active'));
+    pending=null;
+  });
+})();</script></body></html>

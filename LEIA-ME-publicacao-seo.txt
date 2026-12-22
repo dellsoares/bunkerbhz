@@ -4,7 +4,7 @@ ARQUIVOS PRINCIPAIS
 - index.html: landing page com vídeo de abertura preservado, consentimento de conteúdo externo e links para as políticas.
 - intro-bunker.mp4: abertura otimizada em H.264, mantendo 1280 × 720 e áudio.
 - intro-poster.webp: imagem exibida enquanto a abertura carrega.
-- assets/: imagens extraídas do HTML, pôster do vídeo da sala e vídeo da montagem da sala.
+- assets/: imagens do site, pôster e vídeo da montagem da sala, além das dez capas horizontais das playlists em WebP.
 - politica-de-privacidade.html: política de privacidade.
 - politica-de-cookies.html: política de cookies e tecnologias de armazenamento.
 - politicas.css: identidade visual compartilhada pelas páginas legais.
@@ -20,10 +20,13 @@ O QUE FOI OTIMIZADO
 - Animações que dependiam de blur, filtros, sombras animadas ou deslocamento de traço foram ajustadas para reduzir trabalho de pintura. A identidade visual e os movimentos principais foram preservados.
 - A barra de progresso de rolagem passou a usar transform em vez de alterar a largura a cada movimento.
 - O mapa do Google só é incorporado após autorização. O visitante pode rejeitar conteúdo externo e continuar usando o site ou abrir a rota diretamente no Google Maps.
-- O aviso de privacidade permite aceitar, rejeitar ou personalizar o conteúdo externo. A escolha pode ser alterada pelo link “Preferências de cookies” no rodapé.
+- O aviso de privacidade permite aceitar, rejeitar ou personalizar separadamente Google Maps e Spotify. O player do Spotify só é solicitado depois da autorização e da escolha de uma playlist.
+- A seção “Por aqui, sempre no play” apresenta dez playlists em cinco colunas no desktop e uma coluna no celular. Os cards usam um player visual compacto; ao selecionar uma playlist, abre-se um único player oficial do Spotify abaixo dos cards, evitando dez iframes simultâneos. O player usa 352 px de altura para exibir a playlist sem cortes.
+- A apresentação da Mel foi retirada da coluna estreita e recebeu destaque horizontal centralizado, com foto maior e entrada em fade-in.
+- O título principal do hero ganhou animação de entrada após o encerramento da abertura, respeitando a preferência por movimento reduzido.
 
 POLÍTICAS E PRIVACIDADE
-- As políticas descrevem o estado atual do site: o agendamento ainda é demonstrativo e os registros do formulário ficam apenas no armazenamento local do navegador.
+- As políticas descrevem o estado atual do site: o agendamento ainda é demonstrativo e os registros do formulário ficam apenas no armazenamento local do navegador. Também explicam o carregamento opcional dos players do Spotify.
 - Não foram incluídos Google Analytics, Meta Pixel, publicidade ou rastreadores.
 - O Google Fonts continua sendo solicitado externamente; isso está informado na Política de Privacidade.
 - Nenhum e-mail, telefone, CNPJ ou razão social foi inventado. A política informa o nome de divulgação e o endereço físico disponíveis no material recebido. Se o estúdio desejar, acrescente um canal eletrônico institucional para solicitações de privacidade antes da publicação definitiva.
@@ -31,7 +34,7 @@ POLÍTICAS E PRIVACIDADE
 COMO PUBLICAR NO GITHUB PAGES
 1. Extraia o ZIP.
 2. Abra o repositório dellsoares/bunkerbhz.
-3. Envie o conteúdo da pasta bunkerbhz-main para a raiz do repositório, mantendo a pasta assets/ e seus arquivos.
+3. Envie todos os arquivos e pastas que estão na raiz deste pacote diretamente para a raiz do repositório, mantendo a pasta assets/ e seus arquivos.
 4. Substitua os arquivos existentes e faça commit.
 5. Aguarde o GitHub Pages publicar.
 
@@ -44,9 +47,11 @@ TESTES APÓS A PUBLICAÇÃO
 CONFIRA NO NAVEGADOR
 - A abertura aparece na primeira visita da sessão, pode ser pulada e não volta após ser vista na mesma sessão.
 - O vídeo da sala só começa a baixar quando se aproxima da tela.
-- O aviso de privacidade permite rejeitar opcionais, personalizar ou permitir o Google Maps.
+- O aviso de privacidade permite rejeitar opcionais, personalizar Google Maps e Spotify separadamente ou permitir ambos.
 - O link “Preferências de cookies” abre novamente as configurações.
 - O mapa só carrega depois da autorização.
+- Clique no ícone de play de qualquer playlist: sem consentimento do Spotify, as preferências são abertas; após autorizar, o player oficial aparece abaixo dos cards.
+- Teste a seção Playlists no desktop e no celular; confira também os links diretos de cada playlist.
 
 SEO E DOMÍNIO PRÓPRIO
 O canonical e o sitemap continuam apontando para o endereço atual do GitHub Pages. Quando o domínio próprio for conectado, atualize os canonical das três páginas HTML, URLs Open Graph quando aplicável, robots.txt e sitemap.xml.
