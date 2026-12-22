@@ -28,7 +28,7 @@ O QUE FOI OTIMIZADO
 
 POLÍTICAS E PRIVACIDADE
 - As políticas descrevem o estado atual do site: o agendamento ainda é demonstrativo e os registros do formulário ficam apenas no armazenamento local do navegador. O pré-agendamento exige aceite da Política de Cancelamento e guarda localmente data/hora, versão e sala selecionada. Também explicam o carregamento opcional dos players do Spotify.
-- A Política de Cancelamento informa: Sala 1, cancelamento sem custo até 48 horas antes; Sala 2, até 24 horas antes; não comparecimento na Sala 2, cobrança de 50% do valor da reserva, paga diretamente ao estúdio. Não foi inventada taxa para cancelamento tardio nem cobrança por ausência na Sala 1.
+- Política de Cancelamento: Sala 1, 48h ou mais; Sala 2, 24h ou mais. Dentro do prazo, devolução do valor pago. Fora do prazo ou falta, multa de 50% nas duas salas. Pagamento integral: metade em cashback; sinal: retenção. Todos os pagamentos, devoluções e créditos do protótipo são simulados.
 - Não foram incluídos Google Analytics, Meta Pixel, publicidade ou rastreadores.
 - O Google Fonts continua sendo solicitado externamente; isso está informado na Política de Privacidade.
 - Nenhum e-mail, telefone, CNPJ ou razão social foi inventado. A política informa o nome de divulgação e o endereço físico disponíveis no material recebido. Se o estúdio desejar, acrescente um canal eletrônico institucional para solicitações de privacidade antes da publicação definitiva.

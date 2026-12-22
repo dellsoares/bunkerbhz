@@ -32,30 +32,29 @@ Site e painel usarão a mesma API e o mesmo banco. Não haverá duas agendas. A 
 - Não solicitar nem armazenar credenciais bancárias nesta fase.
 - Prioridade atual: infraestrutura, agenda única site/Control, MASTER, bloqueios, cancelamentos, descontos, cupons e sincronização em tempo real.
 
-## 4. Regras operacionais confirmadas
+## 4. Regras operacionais vigentes — revisão 2
+
 | Regra | Sala 1 | Sala 2 |
 |---|---|---|
 | Capacidade | 6 pessoas | 6 pessoas |
-| Preço de referência | R$ 55/h | R$ 55/h |
 | Duração | 2–4 horas | 1–4 horas |
+| 1 hora | Indisponível | R$ 55 |
+| 2 horas | R$ 90 | R$ 90 |
+| 3 horas | R$ 135 | R$ 135 |
+| 4 horas | R$ 180 | R$ 180 |
 | Antecedência mínima | 2 horas | 2 horas |
-| Confirmação | Manual, em até 12h | Imediata |
-| Cancelamento sem custo | Até 48h antes | Até 24h antes |
-| Não comparecimento | Não informado; não presumir taxa | 50% do valor da reserva, conforme regra fornecida |
+| Confirmação | Após pagamento de 50% ou 100% | Após pagamento de 50% ou 100% |
+| Cancelamento sem custo | 48h ou mais antes | 24h ou mais antes |
+| Cancelamento tardio e falta | 50% do total | 50% do total |
 
-Horários informados: segunda, terça, quarta e sexta 09h–24h; quinta 09h–19h; sábado e domingo fechados. Fuso `America/Sao_Paulo`.
+Horários: segunda, terça, quarta e sexta 09h–24h; quinta 09h–19h; sábado e domingo fechados. Fuso America/Sao_Paulo.
 
-### 4.1 Política de cancelamento — regras e lacunas confirmadas
-- Sala 1: cancelamento sem custo até 48 horas antes do início.
-- Sala 2: cancelamento sem custo até 24 horas antes do início.
-- Sala 2: não comparecimento gera cobrança de 50% do valor da reserva, paga diretamente ao estúdio.
-- Sala 1: não há regra de cobrança por não comparecimento informada; não presumir taxa.
-- Cancelamento depois do prazo gratuito: não foi informado valor ou percentual. O sistema deve sinalizar que o prazo terminou, sem calcular ou lançar cobrança automática, e orientar confirmação direta com o estúdio.
-- Reembolso/devolução e remarcação: condições ainda não informadas; não inventar regras.
-- O prazo deve ser calculado em relação ao horário de início da reserva, usando o fuso `America/Sao_Paulo`.
-- No pré-agendamento, o cliente deve marcar que leu e aceita a política da sala selecionada. Registrar data/hora, versão da política e sala aplicável.
-
-Pedidos pendentes da Sala 1 ocupam o horário enquanto aguardam confirmação. A expiração deve ocorrer em até 12h e nunca depois do início do ensaio. A Sala 2 é confirmada imediatamente. Estado da reserva e estado do pagamento são separados; pagamento não será integrado agora.
+### 4.1 Pagamentos, devoluções e crédito
+- Cancelamento no prazo gratuito: devolução integral do valor pago.
+- Cancelamento tardio ou não comparecimento: multa de 50% do total. Se o pagamento foi de 50%, retém-se o sinal; se integral, retém-se metade e a outra metade vira cashback para agendamento futuro, sujeito à disponibilidade.
+- Interpretação adotada na revisão solicitada: o cancelamento gratuito prevalece sobre a retenção de sinal e a Sala 2 segue a mesma multa da Sala 1 fora do prazo. Validar política com o responsável antes de aceitar pagamentos reais, inclusive direitos legais do consumidor.
+- O protótipo simula PIX/cartão, pagamento de 50%/100%, confirmação e bloqueio de horário; não cobra nem emite créditos reais. O aceite registra versão, sala e data/hora.
+- No sistema real, separar estado financeiro e de reserva, confirmar apenas após confirmação confiável de pagamento, impedir conflitos no servidor e registrar valores em centavos. O backend Cloudflare anterior ainda não contém estas novas regras.
 
 ## 5. Primeira fundação técnica preparada
 Pasta do projeto: `Bunker-Control-Cloudflare/`.
@@ -75,8 +74,8 @@ Arquivos principais:
 - Salas e horários.
 - Reservas e bloqueios.
 - Registro do aceite da política por reserva: `policy_accepted_at`, `policy_version` e `policy_room_id` (ou campos equivalentes).
-- Registro de cancelamento: `cancelled_at` e indicador se ocorreu dentro do prazo gratuito; não criar valor de multa automática para cancelamento tardio sem regra aprovada.
-- Registro de não comparecimento: `no_show_at` e valor de referência da cobrança somente para Sala 2, equivalente a 50% da reserva.
+- Registro de cancelamento: `cancelled_at` e indicador se ocorreu dentro do prazo gratuito; adequar para multa de 50% após prazo gratuito na próxima implementação.
+- Registro de não comparecimento: `no_show_at` e valor de referência da cobrança de 50% nas duas salas na próxima implementação.
 - `occupied_slots`, com chave única por sala/data/hora.
 - Cupons e resgates, com validação de limite de uso no banco.
 - Histórico de operações.
@@ -165,25 +164,12 @@ Não usar o instalador do primeiro ZIP. Também não seguir o arquivo antigo `Bu
 Atualizar este memorial a cada etapa com arquivos, migrações, endpoints, deploy, testes, resultados e próxima ação. Nunca registrar senhas, tokens, certificados ou secrets.
 
 
-## 11. Atualização do protótipo público — 22/12/2026
-O pacote público recebido (`bunkerbhz-atualizacao-completa-corrigida.zip`) foi adaptado sem substituir a identidade visual nem remover os recursos existentes.
+## 11. Atualização do protótipo público — revisão 2, 22/12/2026
 
-### Site público
-- Criada a página `politica-de-cancelamento.html`, seguindo a identidade visual das páginas legais existentes.
-- Link da política incluído no rodapé, no FAQ e no bloco de condições do pré-agendamento.
-- O formulário exige aceite explícito da política aplicável à sala escolhida.
-- O pré-agendamento registra localmente `policyAccepted`, `policyAcceptedAt`, `policyVersion`, `policyRoom` e a origem do registro.
-- A Política de Privacidade foi atualizada para explicar esse armazenamento local.
-- O sitemap foi atualizado com a nova página.
-
-### Protótipo Bunker Control
-- O protótipo de demonstração embutido em `index.html` agora exibe as regras das duas salas.
-- A tabela sinaliza a data/hora limite para cancelamento sem custo e registra se o cancelamento ocorreu dentro ou fora desse prazo.
-- Cancelamentos após o prazo não geram multa automática, pois não há valor ou percentual informado para essa hipótese.
-- Incluído o comando para registrar não comparecimento. Na Sala 2, o protótipo calcula 50% do valor de referência da reserva; na Sala 1, não atribui cobrança.
-- A tabela identifica se houve aceite da política, se o lançamento foi manual ou se pertence a registros antigos sem aceite registrado.
-- A liberação de bloqueios é separada do cancelamento de reservas.
-- O protótipo continua sendo local, baseado no armazenamento do navegador. Não é o painel Cloudflare em produção e não sincroniza reservas com o site ou com um banco remoto.
-
-### Próxima implementação no Cloudflare
-Ao retomar o desenvolvimento do Worker/D1, migrar as regras para o servidor e armazenar os campos de aceite, cancelamento e não comparecimento no banco. O servidor deverá ser a fonte oficial para calcular prazos e validar ações; a interface não poderá decidir sozinha valores de cobrança. Antes de ativar reservas reais, o Bunker deverá confirmar as regras ainda não definidas: cancelamento após o prazo gratuito, no-show da Sala 1, remarcação e reembolso.
+- Preservados os arquivos de mídia, playlists, identidade visual e demais seções da versão anterior.
+- Hero, cards de salas, agendamento, FAQ, contador e metadados de preço atualizados.
+- Tabela única em centavos usada no cálculo do agendamento, sinal, saldo, total das reservas confirmadas, cancelamento e falta.
+- Política de Cancelamento com página própria e pop-up comparativo acessível pelo rodapé, FAQ, salas e formulário.
+- Item 06 Extras na seção Por dentro do Bunker, com cerveja gelada à venda e restrição de consumo nas salas. FAQ atualizado com estacionamento pago nas proximidades.
+- Control local registra pagamento simulado, confirmação, aceite, cancelamentos, retenção, devolução e cashback. Registros legados sem informação de pagamento são identificados; nenhum valor pago é presumido. O crédito é apenas registrado, não resgatado automaticamente.
+- A versão anterior do Worker/D1 não foi alterada. Próxima etapa: testar o protótipo com o usuário, revisar arquitetura e migrar as regras de preço, estado financeiro, política e ledger de créditos para o backend. Pagamentos reais permanecem na última etapa.

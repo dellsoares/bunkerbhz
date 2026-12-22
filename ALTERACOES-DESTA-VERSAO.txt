@@ -1,21 +1,5 @@
-BUNKER BHZ — ALTERAÇÕES DESTA VERSÃO
-Data: 22/12/2026
+BUNKER BHZ — REVISÃO COMPLETA 2 — 22/12/2026
 
-SITE PÚBLICO
-- Criada a página politica-de-cancelamento.html.
-- Adicionado link para a política no rodapé, no FAQ e no bloco de condições do pré-agendamento.
-- Incluída confirmação obrigatória de leitura e concordância antes de enviar o pré-agendamento demonstrativo.
-- O aceite guarda data/hora, versão da política e sala selecionada no armazenamento local.
-- Política de Privacidade e sitemap atualizados.
-
-BUNKER CONTROL — PROTÓTIPO LOCAL
-- Adicionado quadro com as regras de cancelamento da Sala 01 e Sala 02.
-- A agenda administrativa sinaliza o limite para cancelamento gratuito.
-- A ação de cancelar identifica se o pedido está dentro ou fora do prazo sem custo.
-- Não é calculada taxa para cancelamento tardio, pois não há percentual ou valor confirmado.
-- Adicionada ação para registrar não comparecimento; somente na Sala 02 o protótipo calcula 50% do valor da reserva.
-- A tabela mostra se a política foi aceita pelo cliente ou se o lançamento foi manual/antigo.
-- A liberação de bloqueios foi separada do cancelamento de reservas.
-
-IMPORTANTE
-Este pacote contém o site e o protótipo administrativo local embutido na página. Não contém o Worker Cloudflare, o banco D1 nem a versão implantada do painel /admin/. As alterações no backend serão feitas na próxima etapa, após validar o protótipo.
+SITE: Hero e cards atualizados; 1h R$ 55 somente Sala 2; 2h R$ 90, 3h R$ 135, 4h R$ 180 ambas. FAQ: preço, cálculo, pagamento, confirmação, estacionamento, cancelamento e ausência. Item 06 Extras. Política comparativa em pop-up e página própria, acesso pelo rodapé, FAQ e agendamento.
+CONTROL: tabela única em centavos, pagamento simulado 50% ou 100%, confirmação em ambas as salas, saldo, retenção, devolução e cashback registrado. Cancelamento gratuito: 48h Sala 1 e 24h Sala 2; devolução integral do que foi pago. Fora do prazo e ausência: multa de 50% nas duas salas. Pagamento integral: outra metade vira cashback. Estas duas interpretações foram adotadas para resolver as lacunas de redação e devem ser validadas pelo responsável antes da operação real.
+IMPORTANTE: nenhuma transação real, integração Cloudflare/D1 ou resgate automático de cashback. Preservados assets, playlists, layout e demais recursos. A homologação visual e operacional no navegador do usuário é a próxima etapa.
