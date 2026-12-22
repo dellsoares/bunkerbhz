@@ -1,0 +1,42 @@
+BUNKER BHZ — VÍDEO DE ABERTURA + ARQUIVOS SEO
+
+ARQUIVOS DO PACOTE
+- index.html: landing page com vídeo de abertura, canonical, Open Graph e dados estruturados.
+- intro-bunker.mp4: vídeo de abertura em MP4/H.264, compatível com navegadores modernos e dispositivos móveis.
+- intro-poster.webp: imagem exibida enquanto o vídeo carrega.
+- robots.txt: permite rastreamento e aponta para o sitemap.
+- sitemap.xml: sitemap da landing page.
+- bunker-bhz-social.webp: imagem de compartilhamento para redes sociais.
+- favicon-48.png, favicon-192.png e favicon-512.png: ícones.
+- site.webmanifest: nome, cores e ícones para atalhos/dispositivos.
+
+COMO PUBLICAR NO GITHUB PAGES
+1. Abra o repositório dellsoares/bunkerbhz.
+2. Substitua o index.html atual pelo index.html desta pasta.
+3. Envie TODOS os demais arquivos desta pasta para a raiz do repositório, no mesmo nível do index.html.
+4. Faça commit e aguarde o GitHub Pages publicar.
+5. Confira:
+   https://dellsoares.github.io/bunkerbhz/
+   https://dellsoares.github.io/bunkerbhz/robots.txt
+   https://dellsoares.github.io/bunkerbhz/sitemap.xml
+
+VÍDEO DE ABERTURA
+- Aparece na primeira visita de cada sessão do navegador.
+- Reproduz automaticamente sem som; isso é necessário para compatibilidade com as regras de autoplay dos navegadores.
+- O visitante pode clicar em “Ativar som” ou “Pular abertura”.
+- Ao terminar, a abertura fecha sozinha.
+- Se o visitante já viu ou pulou a abertura na mesma sessão, ela não reaparece.
+- Usuários com preferência de movimento reduzido não recebem a abertura automática.
+- Mantenha intro-bunker.mp4 e intro-poster.webp na mesma pasta do index.html.
+
+SEO
+- O canonical, Open Graph e sitemap usam o endereço atual do GitHub Pages.
+- A palavra-chave “estúdio de gravação em BH” foi incluída de forma contextual, sem apresentar o Bunker como serviço de gravação.
+- Quando o domínio próprio for conectado, atualize:
+  1) canonical e og:url no index.html;
+  2) og:image e twitter:image no index.html;
+  3) URL do sitemap no robots.txt;
+  4) loc no sitemap.xml.
+- Depois da publicação, cadastre a propriedade no Google Search Console e envie sitemap.xml.
+- O sitemap contém uma URL porque o site é uma landing page única.
+- Não foram inventados telefone, e-mail, perfis sociais ou avaliações estruturadas.
