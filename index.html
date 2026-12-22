@@ -291,7 +291,16 @@ body.bunker-intro-lock{overflow:hidden}
   .playlist-card,.playlist-card__cover img,.mel-feature__photo img{transition:none!important}.playlist-wave i{animation:none!important}
   .playlist-card:hover{transform:none}
 }
-</style></head><body><div aria-label="Abertura do Bunker BHZ" aria-modal="true" class="bunker-intro" hidden="" id="bunkerIntro" role="dialog">
+</style>
+<style id="bunker-stats-number-alignment">
+/* Alinhamento óptico do contador "02 salas de ensaio" com os demais números. */
+.stats .stat:first-child > b[data-count="2"] {
+  position: relative;
+  top: -0.055em;
+}
+</style>
+
+</head><body><div aria-label="Abertura do Bunker BHZ" aria-modal="true" class="bunker-intro" hidden="" id="bunkerIntro" role="dialog">
 <video aria-label="Vídeo de abertura do Bunker BHZ" class="bunker-intro__video" id="bunkerIntroVideo" muted="" playsinline="" poster="./intro-poster.webp" preload="none">
 <source src="./intro-bunker.mp4" type="video/mp4"/>
 </video>
