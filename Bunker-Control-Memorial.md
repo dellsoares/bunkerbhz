@@ -1,93 +1,150 @@
 # Bunker Control — memorial de desenvolvimento e retomada
-**Data:** 22/12/2026  
-**Situação:** site público publicado e aprovado para apresentação; integração administrativa ainda não iniciada em produção.
+**Atualizado:** 22/12/2026 — pausa solicitada pelo usuário  
+**Status:** planejamento e pacote inicial preparados; implantação Cloudflare ainda não iniciada com sucesso.
 
-## 1. Estado atual
+## 1. Estado do site público
 - Site: https://dellsoares.github.io/bunkerbhz/
-- Repositório: `dellsoares/bunkerbhz`; GitHub Pages; HTML independente, sem WordPress.
-- Site aprovado, com vídeo de abertura pulável, identidade, equipamentos, avaliações, Christopher, Mel, agenda demonstrativa e SEO. Preservar esses recursos nas próximas atualizações.
-- O proprietário poderá configurar posteriormente domínio próprio. Ao migrar, atualizar URLs canônicas, sitemap, metadados, links e origens autorizadas.
-- A agenda e o painel existentes são demonstrações no navegador. Não constituem reservas reais nem compartilham dados entre dispositivos.
-- Foi preparado um SQL inicial `bunker-bhz-supabase-schema.sql`, ainda sem confirmação de execução. Ele é uma base preliminar e deverá ser revisado/ampliado antes de ser aplicado a um projeto novo.
-- Criação do projeto Supabase ainda não confirmada. Não há conexão de produção confirmada.
+- Repositório: `dellsoares/bunkerbhz` (GitHub Pages).
+- Site independente em HTML; não usa WordPress.
+- A versão visual aprovada deve ser preservada. Inclui identidade visual do Bunker, vídeo de abertura pulável, avaliações em faixa, equipamentos apresentados por ilustrações/imagens, Christopher, Mel e SEO.
+- A agenda que está no site ainda é demonstrativa. Não está conectada a uma base compartilhada e não recebe reservas reais.
+- O domínio próprio poderá ser conectado posteriormente; nessa ocasião revisar canonical, sitemap, metadados, links e origens permitidas pela API.
 
-## 2. Escopo aprovado
-Fonte única de dados no Supabase (PostgreSQL, Auth, RLS, funções transacionais e Realtime). Site público consulta disponibilidade e cria reservas por uma interface de servidor validada; painel privado em `/admin/` administra a mesma base. Atualização dos horários nos dois sentidos, reconexão automática e prevenção de sobreposição pelo banco. Nunca expor contatos dos clientes a visitantes, nem chaves secretas no GitHub.
+## 2. Arquitetura definitiva escolhida
+O usuário escolheu **Cloudflare Workers + D1 + Durable Objects**, em vez de criar um terceiro projeto Supabase.
 
-**Fora do escopo:** Ensaio Marcado, Google Agenda e qualquer sincronização externa de agenda. Não depender de nenhuma dessas plataformas.
+- **GitHub Pages:** hospedagem do site público.
+- **Cloudflare Workers:** API central e regras de negócio.
+- **Cloudflare D1:** banco SQL central.
+- **Durable Objects:** coordenação de atualizações em tempo real e WebSockets.
+- **Assets do Worker:** hospedagem do painel administrativo em `/admin/`.
+- **Web Push:** notificações para Android e computador, a implementar em etapa própria.
 
-## 3. Regras de negócio confirmadas
+Site e painel usarão a mesma API e o mesmo banco. Não haverá duas agendas. A ocupação por sala/data/hora deverá impedir reservas simultâneas conflitantes. O Durable Object será usado para propagar mudanças em tempo real; a integridade da reserva deve continuar garantida no banco/API, não apenas pelo WebSocket.
+
+## 3. Decisões aprovadas e itens adiados
+- Não usar Supabase neste projeto.
+- Não integrar Google Agenda.
+- Não depender do Ensaio Marcado.
+- Editor de mensagens WhatsApp aprovado: Christopher edita modelos e abre o WhatsApp com o texto preenchido para envio manual.
+- WhatsApp Business API oficial fica para muito depois. Não estimar nem discutir custos por enquanto.
+- Pagamentos ficam para a última etapa. Avaliar com Christopher **InfinitePay** e **Banco Inter** antes de escolher; o usuário acredita que InfinitePay pode ser mais simples de sincronizar.
+- Não solicitar nem armazenar credenciais bancárias nesta fase.
+- Prioridade atual: infraestrutura, agenda única site/Control, MASTER, bloqueios, cancelamentos, descontos, cupons e sincronização em tempo real.
+
+## 4. Regras operacionais confirmadas
 | Regra | Sala 1 | Sala 2 |
 |---|---|---|
 | Capacidade | 6 pessoas | 6 pessoas |
 | Preço de referência | R$ 55/h | R$ 55/h |
 | Duração | 2–4 horas | 1–4 horas |
-| Antecedência | 2 horas | 2 horas |
-| Confirmação | Manual, até 12h | Imediata |
-| Cancelamento gratuito | Até 48h antes | Até 24h antes |
-| Não comparecimento | Não informado; não presumir taxa | 50% |
+| Antecedência mínima | 2 horas | 2 horas |
+| Confirmação | Manual, em até 12h | Imediata |
+| Cancelamento sem custo | Até 48h antes | Até 24h antes |
+| Não comparecimento | Não informado; não presumir taxa | 50% do valor da reserva, conforme regra fornecida |
 
-Horários: segunda, terça, quarta e sexta 09h–24h; quinta 09h–19h. Sábado/domingo sem expediente habilitado até decisão contrária. Fuso: America/Sao_Paulo. O MASTER poderá criar exceções explicitamente registradas.
+Horários informados: segunda, terça, quarta e sexta 09h–24h; quinta 09h–19h; sábado e domingo fechados. Fuso `America/Sao_Paulo`.
 
-Pedidos pendentes devem ocupar temporariamente o horário. Como a antecedência mínima é de 2h e a confirmação pode levar até 12h, definir prazo máximo de aprovação que não ultrapasse o início do ensaio; política de margem adicional ainda a validar. Pagamentos, quando integrados, terão estados separados da situação da reserva.
+Pedidos pendentes da Sala 1 ocupam o horário enquanto aguardam confirmação. A expiração deve ocorrer em até 12h e nunca depois do início do ensaio. A Sala 2 é confirmada imediatamente. Estado da reserva e estado do pagamento são separados; pagamento não será integrado agora.
 
-## 4. Etapas agrupadas
-Estimativas abaixo são referências de esforço humano de implementação/configuração/testes, não prazo prometido de entrega. Dependem de acesso, contas, validações e correções.
+## 5. Primeira fundação técnica preparada
+Pasta do projeto: `Bunker-Control-Cloudflare/`.
 
-### E1 — Fundação Supabase e segurança | 1–2h | Pendente
-- Criar projeto `bunker-bhz`, região próxima, guardar senha.
-- Revisar e aplicar esquema definitivo, tabelas de salas, horários, reservas/bloqueios, administradores, cupons, descontos, histórico, preferências de notificação e modelos de mensagens.
-- Criar conta MASTER com Supabase Auth e desabilitar cadastro público de administradores; políticas RLS; credenciais públicas vs. secretas.
-- Criar operações transacionais para disponibilidade, reserva, cancelamento, desconto, conflito e expiração; manter dados pessoais privados; limitação de abuso.
-- **Aceite:** login autorizado funciona, visitante não lê dados privados e banco impede sobreposição.
+Arquivos principais:
+- `wrangler.jsonc`: configuração do Worker, binding D1, Durable Object e assets.
+- `package.json`: dependências e comandos Wrangler.
+- `migrations/0001_initial.sql`: estrutura inicial do D1.
+- `src/index.js`: Worker/API, login MASTER, endpoints públicos e administrativos, WebSocket e expiração de pendências.
+- `public/admin/index.html`: painel administrativo inicial.
+- `setup-windows.ps1`: instalador PowerShell para Windows.
+- `README.md`: documentação técnica.
+- `docs/PROXIMO-PASSO.md`: instruções de retomada após implantação.
+- `.dev.vars.example`: exemplo sem segredos reais.
 
-### E2 — Bunker Control + agenda real do site | 6–10h | Pendente
-- Criar painel responsivo `/admin/` com dashboard, agenda por sala/dia/semana, reservas, clientes, configurações e histórico.
-- MASTER: bloquear sala ou ambas, por horário/dia/período; liberar, cancelar, confirmar/rejeitar, cadastrar reserva manual, aplicar desconto percentual ou fixo, alterar preço e horários e autorizar exceções. Registrar autor, horário e motivo; manter histórico, não excluir reservas silenciosamente.
-- Substituir a lógica demonstrativa por consulta e gravação reais no Supabase. Não usar localStorage como fonte de agenda.
-- Atualizar painel via Realtime autenticado; site recebe apenas sinal de mudança/consulta de horários, sem dados pessoais. Revalidar na confirmação e reconexão. Tratar falhas de internet.
-- **Aceite:** testar dois dispositivos; reserva site -> painel; bloqueio/lançamento/cancelamento painel -> site; dois pedidos concorrentes para mesmo horário (apenas um pode ocupar); regras de ambas as salas e expiração de pendentes.
+### Estrutura D1 preparada
+- Salas e horários.
+- Reservas e bloqueios.
+- `occupied_slots`, com chave única por sala/data/hora.
+- Cupons e resgates, com validação de limite de uso no banco.
+- Histórico de operações.
+- Modelos de mensagens WhatsApp.
+- Assinaturas Push para etapa futura.
+- Estrutura de pagamentos para etapa futura.
+- Controle de tentativas de login.
 
-### E3 — Cupons + editor de WhatsApp | 3–5h | Pendente
-- Cupons criados pelo MASTER: código, percentual/valor fixo, validade, uso máximo, sala opcional, ativação e histórico; campo opcional no site.
-- Calcular preço e validar cupom no servidor, atomicamente; preservar preço original, desconto e total em cada reserva. Definir se cupons acumulam com descontos manuais (sugestão: não por padrão).
-- Editor de mensagens no Control: modelos para convite ao agendamento, confirmação, lembrete, cancelamento e promoção; prévia; variáveis como nome, sala, data, horário, valor e link do site. Copiar ou abrir WhatsApp com mensagem preenchida, envio manual por Christopher. Sem disparo automático/API nesta etapa.
-- **Aceite:** cupom ativo funciona; expirado/limite atingido não funciona; cálculo correto; mensagem pode ser editada e enviada manualmente.
+### Endpoints previstos no scaffold
+- `GET /api/health`
+- `GET /api/public/config`
+- `GET /api/availability?date=AAAA-MM-DD&roomId=1&duration=2`
+- `POST /api/coupons/validate`
+- `POST /api/reservations`
+- `POST /api/admin/login`
+- `GET /api/admin/me`
+- `POST /api/admin/logout`
+- `GET /api/admin/entries?date=AAAA-MM-DD`
+- `POST /api/admin/entries`
+- `POST /api/admin/blocks`
+- `PATCH /api/admin/entries/:id`
+- `DELETE /api/admin/blocks/:id`
+- `GET /api/admin/coupons`
+- `POST /api/admin/coupons`
+- `PATCH /api/admin/coupons/:id`
+- `GET /api/admin/templates`
+- `PUT /api/admin/templates`
+- `GET /ws`
 
-### E4 — Notificações e operação mobile | 3–5h | Pendente
-- Alertas em tempo real no painel e histórico de notificações com status lido/não lido.
-- Web Push via HTTPS, Service Worker, assinaturas por dispositivo e envio no backend; cadastrar/revogar dispositivos, escolher eventos, testar Android e PC com permissão. Eventos: nova reserva, pedido pendente, cancelamento, alterações relevantes; pagamento apenas quando integrado.
-- Notificações não devem divulgar dados pessoais na tela bloqueada; clique abre painel autenticado. Prever falha de entrega/assinatura expirada, sem depender do Push para consistência da agenda.
-- **Aceite:** receber alerta no painel e testar notificações nos dispositivos reais, inclusive painel fechado em ambiente compatível. Push depende do sistema, navegador, rede e permissões.
+### Painel inicial previsto
+- Login MASTER.
+- Agenda diária.
+- Reservas pendentes, confirmadas e bloqueios.
+- Confirmar, rejeitar e cancelar reservas.
+- Lançamento manual.
+- Bloqueio de uma ou das duas salas.
+- Criar/ativar/desativar cupons.
+- Editor de mensagens WhatsApp com envio manual.
 
-### E5 — Homologação e publicação | 2–4h | Pendente
-- Testar mobile/desktop, concorrência, horários, bloqueios, descontos, cupons, regras e permissões; revisar privacidade, backups e recuperação.
-- Manter site público/SEO aprovado; retirar indicações de demonstração somente após conexão e homologação. Antes disso, não aceitar reservas reais.
-- Publicar painel em `/admin/`, impedir indexação via meta noindex (não substitui autenticação). Orientar Christopher para uso cotidiano e entregar instruções de manutenção.
-- **Aceite:** aprovação do proprietário; operação básica possível sem pagamento integrado, com recebimentos registrados manualmente se necessário.
+### Validações locais anteriores
+Foram relatados testes locais de sintaxe, migração SQL em SQLite, health check, disponibilidade, criação de reserva, colisão de horários (409), login MASTER, cupom e bloqueio. Esses testes foram feitos em ambiente local/mock SQLite; não equivalem a testes reais no Cloudflare D1 ou a um deploy.
 
-### E6 — Pagamento integrado | 4–8h de referência técnica, após escolha/habilitação | Adiado
-- Avaliar InfinitePay e Banco Inter com Christopher. Nenhum provedor foi decidido. Verificar API/checkout, custos, elegibilidade, Pix/cartão, webhook ou consulta de status, sandbox e estornos.
-- Implementar somente após a agenda estar estável. Definir se pagamento antecipado é obrigatório, sinal ou pagamento no local; tratar reserva pendente da Sala 1 sem cobrar indevidamente antes de aprovação. Expiração de cobrança, conciliação, cancelamento e estorno; processamento idempotente, validação no servidor e nenhuma credencial privada no HTML.
-- **Aceite:** cobrança correta após desconto, confirmação confiável pelo provedor, sem duplicidade, teste de cancelamento/estorno e registro no painel.
+## 6. Ocorrência na primeira tentativa de instalação — 22/12/2026
+- O usuário extraiu o primeiro pacote e abriu PowerShell na pasta correta do projeto.
+- Executou `Set-ExecutionPolicy -Scope Process Bypass`, respondeu `S` e depois executou `./setup-windows.ps1`.
+- O PowerShell apresentou erro de parser no instalador original: `setup-windows.ps1:46 caractere:110`, `ParserError / TerminatorExpectedAtEndOfString`.
+- O erro ocorreu ao interpretar o arquivo do script, antes de iniciar as etapas de instalação. Portanto, **não há confirmação de login na Cloudflare, criação de banco D1, migração, secrets ou deploy**. Não presumir que qualquer recurso foi criado.
+- A causa foi um defeito no script entregue pelo assistente, não um erro de procedimento do usuário.
+- Foi preparado um instalador corrigido `setup-windows-corrigido.ps1` e um pacote atualizado `Bunker-Control-Cloudflare-v2.zip`.
+- **A versão V2 ainda não foi executada pelo usuário.** O trabalho foi pausado antes de nova tentativa.
 
-### Futuro — WhatsApp Business API oficial | Fora do primeiro ciclo
-- Adiado por decisão do usuário. Reavaliar volume e benefício após operação real.
-- Em 22/12/2026, referências de tarifa brasileira em vigor desde 01/10/2026 indicam R$ 0,035 por mensagem de utilidade tarifável e R$ 0,3217 por mensagem de marketing tarifável. 100 de utilidade: R$ 3,50; 100 de marketing: R$ 32,17. Mensagens de serviço e utilidade elegíveis em resposta dentro da janela de atendimento podem ser gratuitas. Valores de referência, não orçamento contratado; parceiro pode cobrar adicional e tabela pode mudar.
-- Exigir consentimento adequado, modelos aprovados quando aplicável, descadastramento e integração oficial. Não usar automação não oficial.
-- Fontes: https://business.whatsapp.com/products/platform-pricing ; https://business.whatsapp.com/policy/preview?lang=pt_BR ; https://vectalk.com.br/blog/en/whatsapp-api-pricing-brazil/
+## 7. Arquivos de retomada
+- Pacote atualizado com instalador corrigido: `Bunker-Control-Cloudflare-v2.zip`.
+- Instalador isolado corrigido: `setup-windows-corrigido.ps1`.
+- Memorial: `Bunker-Control-Memorial.md`.
 
-## 5. Ponto exato de retomada
-**E1 — criação do projeto Supabase.** O próximo passo do usuário é entrar em https://supabase.com/dashboard e criar o projeto `bunker-bhz`. A partir daí, revisar o SQL inicial para abranger o escopo aprovado antes de executá-lo. Obter posteriormente somente Project URL e chave publishable (ou anon legada, quando aplicável). Não compartilhar senha do banco, `service_role`, `sb_secret_...`, certificados bancários ou tokens privados.
+Não usar o instalador do primeiro ZIP. Também não seguir o arquivo antigo `Bunker-Control-setup.md`, pois ele descreve a alternativa Supabase, que foi descartada.
 
-Ao retornar, anexar este memorial e informar: “Retomar Bunker Control na E1. Projeto Supabase criado” (ou indicar qual etapa foi concluída e qual teste passou).
+## 8. Próxima ação exata ao retomar
+1. Baixar/extrair `Bunker-Control-Cloudflare-v2.zip` em uma pasta nova, sem misturar com a extração antiga.
+2. Abrir PowerShell diretamente na pasta que contém `setup-windows.ps1`.
+3. Executar `Set-ExecutionPolicy -Scope Process Bypass` e responder `S`, se solicitado.
+4. Executar `./setup-windows.ps1`.
+5. Se o script indicar que Node.js 20+ não está instalado, instalar a versão LTS e abrir novo PowerShell.
+6. Seguir o login Cloudflare no navegador.
+7. Ao criar o D1, copiar o `database_id` para o prompt do instalador.
+8. Definir email e senha MASTER e `SESSION_SECRET` diretamente nos prompts do Wrangler. Nunca enviar esses valores no chat.
+9. Aguardar o deploy e guardar a URL pública `*.workers.dev`.
+10. Testar `/api/health` e `/admin/`; enviar ao assistente apenas a URL pública.
 
-## 6. Decisões abertas (não bloqueiam E1)
-- Pagamento: InfinitePay ou Inter, modalidade e política de cobrança/estorno.
-- Confirmação manual: margem para liberar pedidos antes do início do ensaio.
-- Regra de ausência Sala 1; não divulgar taxa inexistente/não confirmada.
-- Acúmulo de cupons/descontos; política de exceções e cancelamentos.
-- Preferências de Push e dispositivos, depois de testar com Christopher.
-- WhatsApp API oficial: somente muito depois, se necessário.
+**Não conectar o site público ainda.** Primeiro validar a implantação, health check, autenticação e painel. Depois integrar o site à API única, preservando o HTML aprovado.
 
-**Registro para manutenção:** a cada etapa, atualizar este memorial com arquivos entregues, alterações SQL aplicadas, versão, testes executados, resultado, pendências e próxima ação; não registrar segredos.
+## 9. Etapas agrupadas de desenvolvimento
+1. **Fundação Cloudflare:** D1, Worker, Durable Object, autenticação MASTER e deploy.
+2. **Site + Control:** conectar site e painel à API única; disponibilidade, reservas e atualização em tempo real.
+3. **Operação MASTER:** bloqueios, cancelamentos, reservas manuais, descontos, regras/preços e histórico.
+4. **Cupons + WhatsApp manual:** criação/gestão de cupons, validação no servidor e editor de mensagens.
+5. **Notificações:** Web Push no Android e PC, permissões, dispositivos e preferências.
+6. **Homologação:** testes de ponta a ponta, segurança, backups, falhas de conexão e publicação.
+7. **Pagamentos (última etapa):** conversar com Christopher e comparar InfinitePay e Banco Inter; só então decidir a integração.
+8. **Futuro distante:** WhatsApp Business API oficial, somente se houver necessidade.
+
+## 10. Regra de atualização
+Atualizar este memorial a cada etapa com arquivos, migrações, endpoints, deploy, testes, resultados e próxima ação. Nunca registrar senhas, tokens, certificados ou secrets.
