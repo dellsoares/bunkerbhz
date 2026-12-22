@@ -1,42 +1,52 @@
-BUNKER BHZ — VÍDEO DE ABERTURA + ARQUIVOS SEO
+BUNKER BHZ — PACOTE COMPLETO, PERFORMANCE E POLÍTICAS
 
-ARQUIVOS DO PACOTE
-- index.html: landing page com vídeo de abertura, canonical, Open Graph e dados estruturados.
-- intro-bunker.mp4: vídeo de abertura em MP4/H.264, compatível com navegadores modernos e dispositivos móveis.
-- intro-poster.webp: imagem exibida enquanto o vídeo carrega.
-- robots.txt: permite rastreamento e aponta para o sitemap.
-- sitemap.xml: sitemap da landing page.
-- bunker-bhz-social.webp: imagem de compartilhamento para redes sociais.
-- favicon-48.png, favicon-192.png e favicon-512.png: ícones.
-- site.webmanifest: nome, cores e ícones para atalhos/dispositivos.
+ARQUIVOS PRINCIPAIS
+- index.html: landing page com vídeo de abertura preservado, consentimento de conteúdo externo e links para as políticas.
+- intro-bunker.mp4: abertura otimizada em H.264, mantendo 1280 × 720 e áudio.
+- intro-poster.webp: imagem exibida enquanto a abertura carrega.
+- assets/: imagens extraídas do HTML, pôster do vídeo da sala e vídeo da montagem da sala.
+- politica-de-privacidade.html: política de privacidade.
+- politica-de-cookies.html: política de cookies e tecnologias de armazenamento.
+- politicas.css: identidade visual compartilhada pelas páginas legais.
+- robots.txt e sitemap.xml: rastreamento e indexação.
+- bunker-bhz-social.webp, favicons e site.webmanifest: compartilhamento e ícones.
+
+O QUE FOI OTIMIZADO
+- Os arquivos de imagem e o vídeo da sala deixaram de ficar embutidos em Base64 no index.html.
+- O HTML principal foi reduzido de aproximadamente 1,49 MB para aproximadamente 133 KB.
+- O vídeo de montagem da sala agora é carregado somente quando se aproxima da área visível e pausa quando sai da tela.
+- O vídeo de abertura foi mantido, recompactado e continua com opção de ativar o som ou pular. Seu carregamento começa depois do primeiro quadro da página.
+- O vídeo de abertura não é baixado quando já foi visto na sessão ou quando o visitante prefere movimento reduzido.
+- Animações que dependiam de blur, filtros, sombras animadas ou deslocamento de traço foram ajustadas para reduzir trabalho de pintura. A identidade visual e os movimentos principais foram preservados.
+- A barra de progresso de rolagem passou a usar transform em vez de alterar a largura a cada movimento.
+- O mapa do Google só é incorporado após autorização. O visitante pode rejeitar conteúdo externo e continuar usando o site ou abrir a rota diretamente no Google Maps.
+- O aviso de privacidade permite aceitar, rejeitar ou personalizar o conteúdo externo. A escolha pode ser alterada pelo link “Preferências de cookies” no rodapé.
+
+POLÍTICAS E PRIVACIDADE
+- As políticas descrevem o estado atual do site: o agendamento ainda é demonstrativo e os registros do formulário ficam apenas no armazenamento local do navegador.
+- Não foram incluídos Google Analytics, Meta Pixel, publicidade ou rastreadores.
+- O Google Fonts continua sendo solicitado externamente; isso está informado na Política de Privacidade.
+- Nenhum e-mail, telefone, CNPJ ou razão social foi inventado. A política informa o nome de divulgação e o endereço físico disponíveis no material recebido. Se o estúdio desejar, acrescente um canal eletrônico institucional para solicitações de privacidade antes da publicação definitiva.
 
 COMO PUBLICAR NO GITHUB PAGES
-1. Abra o repositório dellsoares/bunkerbhz.
-2. Substitua o index.html atual pelo index.html desta pasta.
-3. Envie TODOS os demais arquivos desta pasta para a raiz do repositório, no mesmo nível do index.html.
-4. Faça commit e aguarde o GitHub Pages publicar.
-5. Confira:
-   https://dellsoares.github.io/bunkerbhz/
-   https://dellsoares.github.io/bunkerbhz/robots.txt
-   https://dellsoares.github.io/bunkerbhz/sitemap.xml
+1. Extraia o ZIP.
+2. Abra o repositório dellsoares/bunkerbhz.
+3. Envie o conteúdo da pasta bunkerbhz-main para a raiz do repositório, mantendo a pasta assets/ e seus arquivos.
+4. Substitua os arquivos existentes e faça commit.
+5. Aguarde o GitHub Pages publicar.
 
-VÍDEO DE ABERTURA
-- Aparece na primeira visita de cada sessão do navegador.
-- Reproduz automaticamente sem som; isso é necessário para compatibilidade com as regras de autoplay dos navegadores.
-- O visitante pode clicar em “Ativar som” ou “Pular abertura”.
-- Ao terminar, a abertura fecha sozinha.
-- Se o visitante já viu ou pulou a abertura na mesma sessão, ela não reaparece.
-- Usuários com preferência de movimento reduzido não recebem a abertura automática.
-- Mantenha intro-bunker.mp4 e intro-poster.webp na mesma pasta do index.html.
+TESTES APÓS A PUBLICAÇÃO
+- https://dellsoares.github.io/bunkerbhz/
+- https://dellsoares.github.io/bunkerbhz/politica-de-privacidade.html
+- https://dellsoares.github.io/bunkerbhz/politica-de-cookies.html
+- https://dellsoares.github.io/bunkerbhz/sitemap.xml
 
-SEO
-- O canonical, Open Graph e sitemap usam o endereço atual do GitHub Pages.
-- A palavra-chave “estúdio de gravação em BH” foi incluída de forma contextual, sem apresentar o Bunker como serviço de gravação.
-- Quando o domínio próprio for conectado, atualize:
-  1) canonical e og:url no index.html;
-  2) og:image e twitter:image no index.html;
-  3) URL do sitemap no robots.txt;
-  4) loc no sitemap.xml.
-- Depois da publicação, cadastre a propriedade no Google Search Console e envie sitemap.xml.
-- O sitemap contém uma URL porque o site é uma landing page única.
-- Não foram inventados telefone, e-mail, perfis sociais ou avaliações estruturadas.
+CONFIRA NO NAVEGADOR
+- A abertura aparece na primeira visita da sessão, pode ser pulada e não volta após ser vista na mesma sessão.
+- O vídeo da sala só começa a baixar quando se aproxima da tela.
+- O aviso de privacidade permite rejeitar opcionais, personalizar ou permitir o Google Maps.
+- O link “Preferências de cookies” abre novamente as configurações.
+- O mapa só carrega depois da autorização.
+
+SEO E DOMÍNIO PRÓPRIO
+O canonical e o sitemap continuam apontando para o endereço atual do GitHub Pages. Quando o domínio próprio for conectado, atualize os canonical das três páginas HTML, URLs Open Graph quando aplicável, robots.txt e sitemap.xml.
