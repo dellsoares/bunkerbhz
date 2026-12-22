@@ -328,6 +328,62 @@ body.bunker-intro-lock{overflow:hidden}
 #public .stats .stat>span{display:block;margin-top:12px;line-height:1.35}
 #public .inside-watermark{background-image:url('./assets/media-5e5584b4b44c.webp');background-repeat:no-repeat;background-position:center;background-size:contain;aspect-ratio:321/360;pointer-events:none}
 @media(max-width:800px){#public .stats .stat{min-height:160px}}
+
+/* MEL — assistente determinística do Bunker BHZ */
+.mel-assistant{position:fixed;right:24px;bottom:24px;z-index:10000;font-family:var(--body,Arial,sans-serif);color:#f3f2e9}
+.mel-launcher{display:grid;place-items:center;width:78px;height:78px;padding:0;border:3px solid #a4b89b;border-radius:50%;overflow:hidden;background:#101713;box-shadow:0 8px 28px rgba(0,0,0,.42),0 0 0 5px rgba(126,169,109,.12);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.mel-launcher:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 0 7px rgba(126,169,109,.17)}
+.mel-launcher:focus-visible{outline:3px solid #c4f477;outline-offset:5px}
+.mel-launcher img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.mel-chat-panel[hidden],.mel-suggestions[hidden]{display:none!important}
+.mel-chat-panel{position:absolute;right:0;bottom:94px;display:flex;flex-direction:column;width:min(392px,calc(100vw - 32px));height:min(620px,calc(100dvh - 132px));min-height:390px;overflow:hidden;border:1px solid rgba(164,184,155,.34);border-radius:18px;background:#101713;box-shadow:0 24px 70px rgba(0,0,0,.55);isolation:isolate}
+.mel-chat-head{display:flex;align-items:center;gap:11px;min-height:70px;padding:12px 14px;background:linear-gradient(120deg,#1b2a20,#111a14);border-bottom:1px solid rgba(164,184,155,.2)}
+.mel-chat-head-avatar{width:44px;height:44px;flex:0 0 44px;overflow:hidden;border:2px solid #8eaa7e;border-radius:50%;background:#111713}
+.mel-chat-head-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.mel-chat-head-copy{display:flex;flex:1;min-width:0;flex-direction:column;line-height:1.25}
+.mel-chat-head-copy strong{font-family:var(--head,'Arial Narrow',sans-serif);font-size:1.35rem;letter-spacing:.035em;text-transform:uppercase;color:#f3f2e9}
+.mel-chat-head-copy span{font-size:11px;color:#b7c5b1}
+.mel-chat-close{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid rgba(164,184,155,.24);border-radius:8px;background:rgba(255,255,255,.04);color:#e9f0e5;font-size:21px;line-height:1;cursor:pointer}
+.mel-chat-close:hover{background:rgba(164,184,155,.14)}
+.mel-chat-messages{display:flex;flex:1;min-height:0;flex-direction:column;gap:13px;overflow:auto;padding:17px 14px 12px;scroll-behavior:smooth;overscroll-behavior:contain}
+.mel-message-row{display:flex;align-items:flex-end;gap:8px;max-width:94%}
+.mel-message-row--user{align-self:flex-end;justify-content:flex-end}
+.mel-message-row--bot{align-self:flex-start}
+.mel-message-avatar{width:27px;height:27px;flex:0 0 27px;overflow:hidden;border:1px solid rgba(164,184,155,.45);border-radius:50%;background:#18231c}
+.mel-message-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.mel-message-bubble{max-width:100%;padding:10px 12px;border:1px solid rgba(164,184,155,.19);border-radius:13px 13px 13px 4px;background:#1b2820;color:#edf1e9;font-size:13.5px;line-height:1.52;overflow-wrap:anywhere}
+.mel-message-bubble p{margin:0;white-space:pre-line}
+.mel-message-row--user .mel-message-bubble{border-color:rgba(164,184,155,.38);border-radius:13px 13px 4px 13px;background:#a4b89b;color:#101713}
+.mel-message-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;padding:9px 12px;border:1px solid #8eaa7e;border-radius:7px;background:#26382a;color:#f2f5ec;font-size:12px;font-weight:700;text-decoration:none;line-height:1.25}
+.mel-message-action:hover{background:#354b38;border-color:#c4f477}
+.mel-message-action--whatsapp{border-color:#8eaa7e;background:#a4b89b;color:#101713}
+.mel-message-action--whatsapp:hover{background:#c4f477;color:#101713}
+.mel-typing{display:inline-flex;align-items:center;gap:4px;min-width:48px;padding:11px 13px}
+.mel-typing span{width:6px;height:6px;border-radius:50%;background:#c4f477;opacity:.45;animation:melTyping 1s infinite ease-in-out}
+.mel-typing span:nth-child(2){animation-delay:.15s}.mel-typing span:nth-child(3){animation-delay:.3s}
+@keyframes melTyping{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.mel-suggestions{display:flex;flex:0 0 auto;flex-direction:column;gap:7px;max-height:154px;overflow:auto;padding:0 14px 10px}
+.mel-suggestions-label{margin:0;color:#aebca8;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.mel-suggestion-list{display:flex;flex-wrap:wrap;gap:6px}
+.mel-suggestion{max-width:100%;padding:7px 10px;border:1px solid rgba(164,184,155,.36);border-radius:7px;background:#17231b;color:#dfe9d9;text-align:left;font-size:11.5px;line-height:1.3;cursor:pointer}
+.mel-suggestion:hover{border-color:#c4f477;background:#223326;color:#fff}
+.mel-chat-composer{display:flex;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid rgba(164,184,155,.18);background:#0d140f}
+.mel-chat-input{width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid #394b3d;border-radius:8px;background:#17221a;color:#f3f2e9;font:inherit;font-size:13px;outline:none}
+.mel-chat-input::placeholder{color:#8f9e8e}
+.mel-chat-input:focus{border-color:#a4b89b;box-shadow:0 0 0 2px rgba(164,184,155,.13)}
+.mel-chat-send{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border:0;border-radius:8px;background:#a4b89b;color:#101713;font-size:19px;font-weight:700;cursor:pointer}
+.mel-chat-send:hover{background:#c4f477}.mel-chat-send:disabled{opacity:.45;cursor:wait}
+.mel-chat-foot{padding:0 13px 9px;background:#0d140f;color:#778777;font-size:9px;text-align:center;letter-spacing:.02em}
+.mel-chat-panel a:focus-visible,.mel-chat-panel button:focus-visible{outline:2px solid #c4f477;outline-offset:2px}
+@media(max-width:520px){
+ .mel-assistant{right:14px;bottom:78px}
+ .mel-launcher{width:68px;height:68px}
+ .mel-chat-panel{position:fixed;right:10px;bottom:152px;width:calc(100vw - 20px);height:min(62dvh,560px);min-height:250px;border-radius:16px}
+ .mel-chat-messages{padding:14px 11px 10px}
+ .mel-suggestions{padding-left:11px;padding-right:11px}
+}
+@media(prefers-reduced-motion:reduce){.mel-launcher,.mel-chat-messages{transition:none;scroll-behavior:auto}.mel-typing span{animation:none;opacity:.8}}
+
 </style></head><body><div aria-label="Abertura do Bunker BHZ" aria-modal="true" class="bunker-intro" hidden="" id="bunkerIntro" role="dialog">
 <video aria-label="Vídeo de abertura do Bunker BHZ" class="bunker-intro__video" id="bunkerIntroVideo" muted="" playsinline="" poster="./intro-poster.webp" preload="none">
 <source src="./intro-bunker.mp4" type="video/mp4"/>
@@ -1122,4 +1178,230 @@ renderSlots();renderAdmin();
     cards.forEach(button=>button.closest('.playlist-card')?.classList.remove('is-active'));
     pending=null;
   });
-})();</script></body></html>
+})();</script>
+<!-- Mel: botão circular somente com o avatar; o chat abre após o clique. -->
+<div class="mel-assistant" id="melAssistant">
+  <section class="mel-chat-panel" id="melChatPanel" aria-label="Atendimento da Mel" aria-modal="false" role="dialog" hidden>
+    <header class="mel-chat-head">
+      <div class="mel-chat-head-avatar"><img src="./assets/mel-avatar.webp" alt="" width="44" height="44"></div>
+      <div class="mel-chat-head-copy"><strong>Mel</strong><span>Assistente do Bunker BHZ</span></div>
+      <button class="mel-chat-close" id="melChatClose" type="button" aria-label="Fechar conversa">×</button>
+    </header>
+    <div class="mel-chat-messages" id="melChatMessages" role="log" aria-live="polite" aria-relevant="additions text">
+      <div class="mel-message-row mel-message-row--bot">
+        <div class="mel-message-avatar"><img src="./assets/mel-avatar.webp" alt="" width="27" height="27"></div>
+        <div class="mel-message-bubble"><p>Olá, eu sou a Mel. Se você não teve tempo de olhar tudo no site, posso ajudar com qualquer dúvida. É só me dizer o que precisa, resumir sua dúvida ou escrever uma palavra, e eu te oriento.</p></div>
+      </div>
+    </div>
+    <div class="mel-suggestions" id="melSuggestions" aria-label="Sugestões de perguntas">
+      <p class="mel-suggestions-label" id="melSuggestionsLabel">Você pode começar por aqui</p>
+      <div class="mel-suggestion-list" id="melSuggestionList">
+        <button class="mel-suggestion" type="button" data-mel-question="Quanto custa ensaiar no Bunker?">Preços</button>
+        <button class="mel-suggestion" type="button" data-mel-question="Qual é a regra de cancelamento?">Cancelamento</button>
+        <button class="mel-suggestion" type="button" data-mel-question="Como faço uma reserva?">Reservas</button>
+        <button class="mel-suggestion" type="button" data-mel-question="Quais equipamentos estão disponíveis?">Equipamentos</button>
+      </div>
+    </div>
+    <form class="mel-chat-composer" id="melChatForm" autocomplete="off">
+      <input class="mel-chat-input" id="melChatInput" type="text" maxlength="240" placeholder="Escreva sua dúvida ou uma palavra..." aria-label="Digite sua dúvida para a Mel">
+      <button class="mel-chat-send" id="melChatSend" type="submit" aria-label="Enviar mensagem">➤</button>
+    </form>
+    <div class="mel-chat-foot">Respostas baseadas nas informações publicadas pelo Bunker BHZ.</div>
+  </section>
+  <button class="mel-launcher" id="melLauncher" type="button" aria-label="Abrir atendimento da Mel" aria-controls="melChatPanel" aria-expanded="false" >
+    <img src="./assets/mel-avatar.webp" alt="" width="78" height="78">
+  </button>
+</div>
+
+
+<script id="mel-assistant-controller">
+(()=>{
+  const launcher=document.getElementById('melLauncher');
+  const panel=document.getElementById('melChatPanel');
+  const closeButton=document.getElementById('melChatClose');
+  const form=document.getElementById('melChatForm');
+  const input=document.getElementById('melChatInput');
+  const sendButton=document.getElementById('melChatSend');
+  const messages=document.getElementById('melChatMessages');
+  const suggestions=document.getElementById('melSuggestions');
+  const suggestionList=document.getElementById('melSuggestionList');
+  const suggestionLabel=document.getElementById('melSuggestionsLabel');
+  if(!launcher||!panel||!form||!input||!messages||!suggestions||!suggestionList)return;
+
+  const whatsappUrl='https://wa.me/5531971334288?text='+encodeURIComponent('Olá, Christopher! Cheguei pelo atendimento da Mel, no site do Bunker BHZ. Tentei encontrar a resposta para minha dúvida por lá, mas ainda preciso de uma ajudinha. Pode me atender?');
+  const policyAction={label:'Ler a Política de Cancelamento',href:'./politica-de-cancelamento.html',policy:true};
+  const mapsAction={label:'Abrir rota no Google Maps',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Rua Comendador Nohme Salomão, 165, Lagoinha, Belo Horizonte, MG')};
+
+  // Base fechada de respostas: conteúdo do FAQ, das seções do site e das políticas publicadas.
+  // Não há IA, API externa, coleta de mensagens ou armazenamento da conversa.
+  const knowledge=[
+    {q:'Como faço uma reserva?',terms:['reservar','reserva','agendar','agendamento','marcar ensaio','fazer reserva','fazer agendamento','quero ensaiar'],answer:'Escolha a sala, a data, a duração e o horário. O fluxo previsto permite escolher o pagamento de 50% ou 100% e pagar via PIX ou cartão. Atenção: o formulário atualmente publicado é demonstrativo; ele não envia uma reserva real nem processa pagamentos.'},
+    {q:'Com quanto tempo de antecedência preciso reservar?',terms:['antecedencia','antecedência','duas horas antes','2 horas antes','prazo para reservar','reservar em cima da hora','ultima hora'],answer:'As duas salas exigem antecedência mínima de 2 horas para o agendamento.'},
+    {q:'Qual é o horário de funcionamento?',terms:['horario','horários','funcionamento','abre','fecha','aberto','domingo','sabado','sábado','segunda','terça','quarta','quinta','sexta'],answer:'O horário informado no site é: segunda, terça, quarta e sexta, das 9h às 00h; quinta-feira, das 9h às 19h. O site não informa expediente aos sábados e domingos.'},
+    {q:'Quanto tempo posso reservar?',terms:['duracao','duração','tempo de ensaio','quantas horas','1 hora sala 2','sala 1 2 horas','sala 1','sala 2','uma hora','duas horas','tres horas','quatro horas','3h','4h','2h','1h'],answer:'A Sala 1 aceita reservas de 2 a 4 horas. A Sala 2 aceita reservas de 1 a 4 horas. A reserva de apenas 1 hora está disponível somente na Sala 2.'},
+    {q:'Quando a reserva é confirmada?',terms:['confirmacao','confirmação','confirmar reserva','reserva confirmada','bloqueia agenda','bloqueio da agenda','pagamento confirmado'],answer:'No fluxo previsto, a reserva é confirmada automaticamente após a confirmação do pagamento, e a agenda é bloqueada para a data e o horário escolhidos. Nesta versão do site, o agendamento ainda é demonstrativo: não há pagamento real nem bloqueio de agenda do estúdio.'},
+    {q:'Posso reservar um horário fixo toda semana?',terms:['horario fixo','horário fixo','toda semana','semanal','recorrente','recorrencia','recorrência','ensaio frequente','ensaios frequentes'],answer:'O Bunker informa condições especiais para ensaios frequentes ou períodos recorrentes. O site não detalha os valores; é preciso combinar a recorrência com a equipe.'},
+    {q:'Quantas pessoas cabem em cada sala?',terms:['quantas pessoas','capacidade','pessoas por sala','lotacao','lotação','banda grande','seis pessoas','6 pessoas'],answer:'Cada sala recebe até 6 pessoas.'},
+    {q:'Quais equipamentos estão disponíveis?',terms:['equipamento','equipamentos','arsenal sonoro','amplificador','amplificadores','bateria','baterias','caixa de som','caixas de som','mesa de som','microfone','microfones'],answer:'O arsenal inclui amplificadores de contrabaixo e guitarra, baterias acústicas, caixas de PA JBL e mesas de som. Os modelos variam por sala. Posso mostrar os equipamentos específicos de contrabaixo, guitarra, bateria, PA, mesas ou microfones.',category:'equipamentos'},
+    {q:'O que devo levar para o ensaio?',terms:['o que levar','levar para ensaio','preciso levar','meu instrumento','instrumentos pessoais','acessorios','acessórios'],answer:'Leve seus instrumentos pessoais e acessórios. A estrutura e os equipamentos disponíveis variam conforme a sala; vale conferir o Arsenal sonoro antes de reservar.'},
+    {q:'Quais acessórios acompanham a bateria da Sala 1?',terms:['acessorios bateria','acessórios bateria','pedal','maquina de chimbal','máquina de chimbal','estante de prato','estantes para pratos','banco bateria','suporte caixa'],answer:'Na Sala 1, a bateria acompanha banco, máquina de chimbal, três estantes para pratos, estante de caixa e pedal.'},
+    {q:'Posso levar convidados?',terms:['convidado','convidados','visita','mais pessoas','participantes','pessoas extras'],answer:'Sim. Informe antecipadamente quantas pessoas estarão presentes e respeite o limite de até 6 pessoas por sala.'},
+    {q:'Quanto custa ensaiar no Bunker?',terms:['preco','preço','precos','preços','quanto custa','valor por hora','valor do ensaio','55 reais','45 reais','r$ 55','r$ 45'],answer:'Os valores são: 1 hora na Sala 2 por R$ 55; de 2 a 4 horas, R$ 45 por hora em ambas as salas. Assim, 2 horas custam R$ 90, 3 horas R$ 135 e 4 horas R$ 180.'},
+    {q:'Como é feito o pagamento?',terms:['pagamento','pagar','pix','cartao','cartão','forma de pagamento','pagar metade','pagar tudo'],answer:'O site informa PIX ou cartão, com opção prevista de pagar 50% ou 100% da reserva. Importante: o formulário atualmente publicado é uma demonstração e ainda não processa pagamentos reais.'},
+    {q:'Como calculo o valor total do ensaio?',terms:['valor total','calcular valor','calculo','cálculo','total do ensaio','quanto fica','2 horas','3 horas','4 horas','3h','4h','2h'],answer:'A tabela é: 1 hora (somente Sala 2), R$ 55; 2 horas, R$ 90; 3 horas, R$ 135; 4 horas, R$ 180. De 2 a 4 horas, o preço é R$ 45 por hora, nas duas salas.'},
+    {q:'Há desconto para ensaios frequentes?',terms:['desconto','promocao','promoção','pacote','recorrencia','recorrência','ensaio frequente'],answer:'O Bunker informa condições especiais para quem ensaia com frequência ou reserva períodos recorrentes. Os detalhes não estão publicados no site.'},
+    {q:'As salas têm ar-condicionado e isolamento acústico?',terms:['ar condicionado','ar-condicionado','climatizado','isolamento acustico','isolamento acústico','tratamento acustico','tratamento acústico','paredes assimetricas','paredes assimétricas'],answer:'Sim. As duas salas contam com ar-condicionado, isolamento e tratamento acústico. As paredes assimétricas ajudam no controle sonoro durante os ensaios.'},
+    {q:'Há Wi-Fi e sala de espera?',terms:['wifi','wi-fi','internet','sala de espera','sala de descanso','descanso','area externa','área externa'],answer:'Sim. O espaço oferece Wi-Fi, sala de espera ou descanso e área externa. A senha do Wi-Fi é fornecida na chegada.'},
+    {q:'Como chegar ao Bunker?',terms:['endereco','endereço','localizacao','localização','onde fica','como chegar','rua comendador','lagoinha','mapa','rota'],answer:'O Bunker fica na Rua Comendador Nohme Salomão, 165, Lagoinha, Belo Horizonte – MG, CEP 31210-050.',action:mapsAction},
+    {q:'O estúdio tem estacionamento?',terms:['estacionamento','vaga','vagas','estacionar','parar o carro','onde deixar o carro','carro','moto'],answer:'O estúdio não possui estacionamento próprio. É possível estacionar em frente ao local, sem custo, conforme a disponibilidade de vagas. Também há estacionamento pago nas proximidades.'},
+    {q:'O Bunker é um estúdio de gravação?',terms:['estudio de gravacao','estúdio de gravação','gravar profissionalmente','gravacao profissional','gravação profissional','mixagem','masterizacao','masterização','gravar disco','gravar musica'],answer:'O foco do Bunker é o ensaio musical. O site não anuncia serviços de gravação profissional, mixagem ou masterização.'},
+    {q:'Posso gravar meu ensaio com equipamento próprio?',terms:['gravar meu ensaio','gravar ensaio','equipamento proprio','equipamento próprio','levar gravador','registrar ensaio','gravar a banda'],answer:'Sim. A banda pode levar seus próprios equipamentos para registrar o ensaio e fica responsável pela montagem, pelos testes e pelo tempo necessário. Consulte o Bunker antes para alinhar a estrutura.'},
+    {q:'Qual é a regra de cancelamento?',terms:['cancelamento','cancelar','cancelar reserva','desmarcar','desmarcar ensaio','mudar data','remarcar','politica de cancelamento','política de cancelamento'],answer:'As regras variam por sala: Sala 1, cancelamento sem custo com 48 horas ou mais de antecedência; Sala 2, com 24 horas ou mais. Fora desses prazos, a retenção é de 50% do valor total. A política completa explica também sinal, pagamento integral e cashback.',action:policyAction,category:'cancelamento'},
+    {q:'Até quando posso cancelar sem custo a Sala 1?',terms:['sala 1 cancelamento','cancelar sala 1','48 horas','48h','dois dias','48 horas antes'],answer:'Na Sala 1, o cancelamento é sem custo quando solicitado com 48 horas ou mais de antecedência do horário de início do ensaio. Dentro desse prazo, o valor pago é devolvido integralmente.',action:policyAction},
+    {q:'Até quando posso cancelar sem custo a Sala 2?',terms:['sala 2 cancelamento','cancelar sala 2','24 horas','24h','um dia','24 horas antes'],answer:'Na Sala 2, o cancelamento é sem custo quando solicitado com 24 horas ou mais de antecedência do horário de início do ensaio. Dentro desse prazo, o valor pago é devolvido integralmente.',action:policyAction},
+    {q:'O que acontece se eu cancelar fora do prazo?',terms:['fora do prazo','menos de 48','menos de 24','cancelamento tardio','cancelar em cima da hora','multa cancelamento','multa de cancelamento'],answer:'Fora do prazo gratuito, é retido o equivalente a 50% do valor total da reserva. Na Sala 1, o prazo gratuito termina 48 horas antes; na Sala 2, 24 horas antes. Se o pagamento foi integral, os outros 50% viram cashback para um futuro agendamento, conforme disponibilidade.',action:policyAction},
+    {q:'Existe cobrança por não comparecimento?',terms:['nao comparecimento','não comparecimento','nao fui','não fui','faltar','falta','no show','não aparecer','nao aparecer'],answer:'Sim. O não comparecimento gera retenção de 50% do valor total da reserva. Se você pagou apenas 50%, esse valor fica retido. Se pagou integralmente, metade fica retida e os outros 50% viram cashback para um novo agendamento, conforme disponibilidade.',action:policyAction},
+    {q:'Como funciona o pagamento de 50% (sinal)?',terms:['sinal','metade','50 por cento','50%','pagar metade','pagamento parcial','entrada'],answer:'O pagamento de 50% permite confirmar a reserva. Se o cancelamento ocorrer dentro do prazo gratuito, o valor pago é devolvido integralmente. Fora do prazo gratuito ou em caso de não comparecimento, o sinal fica retido.',action:policyAction},
+    {q:'O que acontece se eu pagar 100% da reserva?',terms:['pagamento integral','pagar integral','pagar 100','100 por cento','100%','paguei tudo','pagar tudo'],answer:'Se o cancelamento ocorrer dentro do prazo gratuito, o valor é devolvido integralmente. Fora do prazo ou em caso de não comparecimento, 50% do total ficam retidos e os outros 50% são convertidos em cashback para um futuro agendamento, sujeito à disponibilidade.',action:policyAction},
+    {q:'Como funciona o cashback?',terms:['cashback','credito','crédito','saldo para outro ensaio','usar depois','reagendar com credito','reagendar com crédito'],answer:'Quando o pagamento foi integral e ocorre cancelamento fora do prazo gratuito ou não comparecimento, 50% do valor total ficam retidos e os outros 50% viram cashback para um futuro agendamento, conforme disponibilidade.',action:policyAction},
+    {q:'Como são contados os prazos de cancelamento?',terms:['contagem prazo','conta a partir','horario de inicio','horário de início','quando começa a contar','prazo contado'],answer:'Os prazos são contados em relação ao horário de início do ensaio. Sala 1: 48 horas; Sala 2: 24 horas.' ,action:policyAction},
+    {q:'Posso comprar cerveja no local?',terms:['cerveja','bebida','bebidas','comprar cerveja','cerveja gelada','bar','bebida gelada'],answer:'Sim. É possível comprar cerveja gelada no local. O consumo, porém, não é permitido dentro das salas durante o ensaio.'},
+    {q:'Posso consumir bebidas dentro das salas?',terms:['beber dentro','consumir bebida','beber na sala','cerveja dentro','bebida dentro','consumo dentro','pode beber'],answer:'Não. É permitido comprar cerveja gelada no local, mas não é permitido consumir bebidas dentro das salas de ensaio.'},
+    {q:'Posso levar comida e bebida?',terms:['comida','levar comida','levar bebida','lanche','alimentacao','alimentação'],answer:'O FAQ orienta que comida e bebida sejam consumidas fora das salas de ensaio. Também é possível comprar cerveja gelada no local, mas não beber dentro das salas.'},
+    {q:'Há restrição de estilo musical?',terms:['estilo musical','estilos musicais','rock','metal','sertanejo','pagode','gospel','funk','mpb','qualquer estilo'],answer:'Não. Bandas e artistas de todos os estilos musicais são bem-vindos.'},
+    {q:'É permitido fumar?',terms:['fumar','cigarro','cigarro eletronico','cigarro eletrônico','vape','fumante'],answer:'Não é permitido fumar dentro das instalações. Há uma área externa para fumantes.'},
+    {q:'Como é a acessibilidade das salas?',terms:['acessibilidade','cadeirante','cadeira de rodas','escada','sem escadas','acesso sala 1','acesso sala 2'],answer:'O site informa que a Sala 1 conta com acesso sem escadas. Para informações específicas sobre a acessibilidade da Sala 2, é recomendado consultar o Bunker antes da reserva.'},
+    {q:'Qual amplificador de contrabaixo há na Sala 1 e na Sala 2?',terms:['contrabaixo','baixo','amplificador de baixo','amplificador de contrabaixo','hartke','ashdown'],answer:'Sala 1: amplificador Hartke HA2500, com 250 W em 4 Ω / 180 W em 8 Ω. Sala 2: amplificador Ashdown Studio 15.'},
+    {q:'Quais equipamentos de guitarra estão disponíveis?',terms:['guitarra','amplificador guitarra','amplificador de guitarra','marshall','laney','peavey','valvulado'],answer:'Sala 1: gabinete Laney LV300 e cabeçote Marshall Original 50 valvulado. Sala 2: combo Peavey Classic 50 valvulado e cabeçote Laney Dual IRF-DUALRIG212.'},
+    {q:'Quais baterias estão disponíveis?',terms:['bateria','baterias','bateria acustica','bateria acústica','pearl','mapex','bumbo','tons','surdo'],answer:'Sala 1: bateria Pearl Roadshow, com bumbo 22 × 16″, tons 10 × 7″ e 12 × 8″, surdo 16 × 16″ e caixa 14 × 5,5″. Sala 2: bateria acústica Mapex Vênus Copper.'},
+    {q:'Quais caixas de PA estão disponíveis?',terms:['pa','caixa pa','caixas pa','jbl','som ambiente','caixa de som'],answer:'As duas salas contam com duas caixas de som PA JBL Max 15.'},
+    {q:'Quais mesas de som estão disponíveis?',terms:['mesa de som','mesas de som','mixer','mackie','zoom livetrak'],answer:'Sala 1: mesa de som Mackie ProFX16. Sala 2: mesa de som Zoom LiveTrak L-20.'},
+    {q:'Há microfones e suportes?',terms:['microfone','microfones','samson','pedestal','pedestais','suporte para teclado'],answer:'Na Sala 1, o site lista três microfones dinâmicos Samson Q7, três pedestais de microfone e um suporte para teclado. O site não informa microfones para a Sala 2.'},
+    {q:'Quem é a Mel?',terms:['mel','cachorra','mascote','dona da casa','atendente','assistente virtual'],answer:'Eu sou a Mel, a cachorrinha do Bunker e uma das figuras queridas da casa. Agora também ajudo a encontrar as informações do site.'}
+  ];
+
+  const stopWords=new Set(['a','o','os','as','um','uma','de','do','da','dos','das','em','no','na','nos','nas','para','por','com','e','ou','que','qual','quais','quanto','quantos','como','tem','tenho','posso','pode','voce','voces','me','eu','meu','minha','seu','sua','isso','esse','essa','este','esta','aqui','ali','ser','sao','são','esta','está','estao','estão','ha','há','faz','fazer','quero','gostaria','favor']);
+  const normalise=value=>String(value||'').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9%]+/g,' ').replace(/\s+/g,' ').trim();
+  const tokens=value=>normalise(value).split(' ').filter(t=>(t.length>2||/^\d+h?$/.test(t))&&!stopWords.has(t));
+  const scoreEntry=(query,item)=>{
+    const q=normalise(query);const qTokens=tokens(query);let score=0;
+    if(q===normalise(item.q))score+=12;
+    const terms=[item.q,...item.terms];
+    const termTokens=new Set();
+    for(const raw of terms){
+      const term=normalise(raw);if(!term)continue;
+      term.split(' ').forEach(t=>{if(t.length>2||/^\d+h?$/.test(t))termTokens.add(t)});
+      if(term.length>3&&q.includes(term))score+=term.includes(' ')?7:4;
+    }
+    const overlap=qTokens.filter(t=>termTokens.has(t)).length;
+    score+=Math.min(overlap,5)*1.6;
+    if(qTokens.length===1&&termTokens.has(qTokens[0]))score+=1.5;
+    return score;
+  };
+  const getMatches=query=>knowledge.map(item=>({item,score:scoreEntry(query,item)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score);
+
+  let unresolvedAttempts=0;
+    let typing=false;
+  let activeTimer=null;
+
+  const scrollBottom=()=>{messages.scrollTop=messages.scrollHeight};
+  const makeBotAvatar=()=>{const avatar=document.createElement('div');avatar.className='mel-message-avatar';const img=document.createElement('img');img.src='./assets/mel-avatar.webp';img.alt='';img.width=27;img.height=27;avatar.appendChild(img);return avatar};
+  const appendMessage=(who,text,action)=>{
+    const row=document.createElement('div');row.className='mel-message-row mel-message-row--'+who;
+    if(who==='bot')row.appendChild(makeBotAvatar());
+    const bubble=document.createElement('div');bubble.className='mel-message-bubble';
+    const p=document.createElement('p');p.textContent=text;bubble.appendChild(p);
+    if(action){
+      const a=document.createElement('a');a.className='mel-message-action'+(action.whatsapp?' mel-message-action--whatsapp':'');a.href=action.href;a.textContent=action.label;
+      if(action.policy){a.setAttribute('data-policy-popup','');}
+      else{a.target='_blank';a.rel='noopener noreferrer';}
+      bubble.appendChild(a);
+    }
+    row.appendChild(bubble);messages.appendChild(row);scrollBottom();return row;
+  };
+  const showTyping=()=>{
+    const row=document.createElement('div');row.className='mel-message-row mel-message-row--bot';row.id='melTypingIndicator';row.appendChild(makeBotAvatar());
+    const bubble=document.createElement('div');bubble.className='mel-message-bubble mel-typing';bubble.setAttribute('aria-label','Mel está digitando');
+    for(let i=0;i<3;i++)bubble.appendChild(document.createElement('span'));
+    row.appendChild(bubble);messages.appendChild(row);scrollBottom();
+  };
+  const hideTyping=()=>document.getElementById('melTypingIndicator')?.remove();
+  const setSuggestions=(items,label)=>{
+    suggestionList.replaceChildren();
+    const unique=[];const seen=new Set();
+    for(const result of items){if(!seen.has(result.item.q)){seen.add(result.item.q);unique.push(result.item)}if(unique.length>=4)break;}
+    if(!unique.length){suggestions.hidden=true;return;}
+    suggestionLabel.textContent=label;
+    unique.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='mel-suggestion';button.textContent=item.q;button.addEventListener('click',()=>chooseQuestion(item));suggestionList.appendChild(button)});
+    suggestions.hidden=false;scrollBottom();
+  };
+  const clearSuggestions=()=>{suggestionList.replaceChildren();suggestions.hidden=true};
+  const commonSuggestions=()=>[
+    {item:knowledge.find(x=>x.q==='Quanto custa ensaiar no Bunker?'),score:1},
+    {item:knowledge.find(x=>x.q==='Qual é a regra de cancelamento?'),score:1},
+    {item:knowledge.find(x=>x.q==='Como faço uma reserva?'),score:1},
+    {item:knowledge.find(x=>x.q==='O estúdio tem estacionamento?'),score:1}
+  ].filter(x=>x.item);
+
+  const finishReply=(text,action)=>{
+    hideTyping();typing=false;sendButton.disabled=false;appendMessage('bot',text,action);
+  };
+  const delayedReply=(text,action)=>{
+    typing=true;sendButton.disabled=true;showTyping();
+    activeTimer=window.setTimeout(()=>finishReply(text,action),2350);
+  };
+  const answerItem=item=>{
+    unresolvedAttempts=0;
+    delayedReply(item.answer,item.action||null);
+  };
+  const chooseQuestion=item=>{
+    if(typing)return;
+    clearSuggestions();input.value='';
+    appendMessage('user',item.q);
+    answerItem(item);
+  };
+  const handleSubmit=value=>{
+    const query=String(value||'').trim();if(!query||typing)return;
+    appendMessage('user',query);input.value='';clearSuggestions();
+    const matches=getMatches(query);
+    if(!matches.length){
+      unresolvedAttempts++;
+      let text='Não encontrei uma resposta para essa dúvida nas informações publicadas no site. Você pode tentar escrever de outro jeito ou escolher uma das perguntas abaixo.';
+      let action=null;
+      if(unresolvedAttempts>=2){
+        text='Ainda não consegui localizar essa informação no site. Se a dúvida continuar, agora posso encaminhar você para o Christopher.';
+        action={label:'Falar com Christopher no WhatsApp',href:whatsappUrl,whatsapp:true};
+      }
+      delayedReply(text,action);
+      setTimeout(()=>{if(!typing&&!input.value.trim())setSuggestions(commonSuggestions(),'Talvez uma destas opções ajude')},2400);
+      return;
+    }
+    const best=matches[0];const second=matches[1];
+    const decisive=best.score>=8&&(!second||best.score-second.score>=2.8||best.score>=second.score*1.55);
+    if(decisive){answerItem(best.item);return;}
+    unresolvedAttempts=0;
+    delayedReply('Encontrei algumas informações que podem ajudar. Qual destas dúvidas se aproxima mais do que você quer saber?',null);
+    window.setTimeout(()=>{if(!typing&&!input.value.trim())setSuggestions(matches,'Escolha uma pergunta para consultar')},2400);
+  };
+
+  input.addEventListener('input',()=>{
+    if(typing)return;
+    const value=input.value.trim();
+    if(value.length<2){clearSuggestions();return;}
+    const matches=getMatches(value);
+    if(matches.length)setSuggestions(matches,'Talvez você esteja procurando');
+    else clearSuggestions();
+  });
+  form.addEventListener('submit',event=>{event.preventDefault();handleSubmit(input.value)});
+  document.querySelectorAll('[data-mel-question]').forEach(button=>button.addEventListener('click',()=>{
+    const item=knowledge.find(x=>x.q===button.getAttribute('data-mel-question'));if(item)chooseQuestion(item);
+  }));
+  const openChat=()=>{panel.hidden=false;launcher.setAttribute('aria-expanded','true');window.setTimeout(()=>input.focus(),100);scrollBottom()};
+  const closeChat=()=>{panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.focus()};
+  launcher.addEventListener('click',()=>panel.hidden?openChat():closeChat());
+  closeButton?.addEventListener('click',closeChat);
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden)closeChat()});
+})();
+</script>
+
+</body></html>

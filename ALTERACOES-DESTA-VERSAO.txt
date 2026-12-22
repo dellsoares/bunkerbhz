@@ -14,3 +14,12 @@ REVISÃO SEO E ALINHAMENTO VISUAL — 22/12/2026
 - Adicionados dados estruturados JSON-LD WebSite/WebPage/BreadcrumbList às três páginas legais; mantido LocalBusiness na home e complementado com WebSite/WebPage.
 - Canonical, Open Graph, JSON-LD, sitemap.xml e robots.txt alinhados ao domínio https://bunkerbhz.com.br/.
 - A pontuação 100 do Scanner WS depende de nova execução do scanner após publicação; o PageSpeed não retornou dados no relatório recebido e precisa de medição independente.
+
+ASSISTENTE VIRTUAL MEL
+- Adicionado botão flutuante circular somente com o avatar da Mel, sem rótulo ou texto ao lado.
+- Chat abre apenas após clique no avatar.
+- Sugestões de perguntas aparecem conforme a pessoa digita.
+- Respostas determinísticas baseadas no FAQ, nas seções do site e na Política de Cancelamento; sem IA ou API externa.
+- Indicador de digitação com três pontos e espera de aproximadamente 2,35 segundos antes da resposta.
+- WhatsApp do Christopher liberado somente após duas consultas sem resposta: +55 31 97133-4288.
+- Conversas não são enviadas nem armazenadas em servidor.
