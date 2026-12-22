@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dellsoares.github.io/bunkerbhz/sitemap.xml
+Sitemap: https://bunkerbhz.com.br/sitemap.xml

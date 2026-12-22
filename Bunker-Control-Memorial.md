@@ -3,12 +3,12 @@
 **Status:** site público e protótipo local atualizados; implantação Cloudflare ainda não iniciada com sucesso.
 
 ## 1. Estado do site público
-- Site: https://dellsoares.github.io/bunkerbhz/
+- Site: https://bunkerbhz.com.br/
 - Repositório: `dellsoares/bunkerbhz` (GitHub Pages).
 - Site independente em HTML; não usa WordPress.
 - A versão visual aprovada deve ser preservada. Inclui identidade visual do Bunker, vídeo de abertura pulável, avaliações em faixa, equipamentos apresentados por ilustrações/imagens, Christopher, Mel e SEO.
 - A agenda que está no site ainda é demonstrativa. Não está conectada a uma base compartilhada e não recebe reservas reais.
-- O domínio próprio poderá ser conectado posteriormente; nessa ocasião revisar canonical, sitemap, metadados, links e origens permitidas pela API.
+- O domínio próprio https://bunkerbhz.com.br/ está em uso; canonical, sitemap, robots.txt e metadados SEO foram alinhados a ele na revisão de 22/12/2026.
 
 ## 2. Arquitetura definitiva escolhida
 O usuário escolheu **Cloudflare Workers + D1 + Durable Objects**, em vez de criar um terceiro projeto Supabase.
@@ -173,3 +173,6 @@ Atualizar este memorial a cada etapa com arquivos, migrações, endpoints, deplo
 - Item 06 Extras na seção Por dentro do Bunker, com cerveja gelada à venda e restrição de consumo nas salas. FAQ atualizado com estacionamento pago nas proximidades.
 - Control local registra pagamento simulado, confirmação, aceite, cancelamentos, retenção, devolução e cashback. Registros legados sem informação de pagamento são identificados; nenhum valor pago é presumido. O crédito é apenas registrado, não resgatado automaticamente.
 - A versão anterior do Worker/D1 não foi alterada. Próxima etapa: testar o protótipo com o usuário, revisar arquitetura e migrar as regras de preço, estado financeiro, política e ledger de créditos para o backend. Pagamentos reais permanecem na última etapa.
+## Ajuste visual final do site — 22/12/2026
+- Corrigido o alinhamento vertical do indicador “02 — Salas de ensaio” na seção “Bunker em números”.
+- Aplicado deslocamento óptico de 5px para cima somente ao primeiro número, preservando os outros indicadores e o restante do layout.
