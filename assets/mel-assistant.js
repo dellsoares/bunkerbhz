@@ -39,31 +39,23 @@
     },
     {
       id: 'price', question: 'Quanto custa ensaiar no Bunker?',
-      aliases: ['preco','precos','valor','valores','quanto custa','quanto fica','custa','cobram','55 reais','45 reais','90 reais','135 reais','180 reais','por hora','1 hora','2 horas','3 horas','4 horas','1h','2h','3h','4h'],
-      answer: (q) => {
-        const n = normalize(q);
-        if (/sala 1/.test(n) && /1 hora|uma hora|1h/.test(n)) return 'A Sala 1 recebe reservas de 2 a 4 horas. A opção de 1 hora, por R$ 55, é exclusiva da Sala 2.';
-        if (/1 hora|uma hora|1h/.test(n) && !/2 horas|3 horas|4 horas|2h|3h|4h/.test(n)) return 'Uma hora custa R$ 55 e está disponível somente na Sala 2.';
-        if (/2 horas|2h/.test(n)) return 'Duas horas custam R$ 90 no total, em qualquer uma das salas.';
-        if (/3 horas|3h/.test(n)) return 'Três horas custam R$ 135 no total, em qualquer uma das salas.';
-        if (/4 horas|4h/.test(n)) return 'Quatro horas custam R$ 180 no total, em qualquer uma das salas.';
-        return 'A tabela é esta: 1 hora custa R$ 55, somente na Sala 2. De 2 a 4 horas, o valor é R$ 45 por hora, em ambas as salas: 2h = R$ 90; 3h = R$ 135; 4h = R$ 180.';
-      }
+      aliases: ['preco','precos','valor','valores','quanto custa','quanto fica','custa','cobram','55 reais','110 reais','165 reais','220 reais','por hora','1 hora','2 horas','3 horas','4 horas','1h','2h','3h','4h'],
+      answer: () => "R$ 110 por 2 horas de ensaio, em qualquer sala. O valor é de R$ 55 por hora, sem desconto por duração. O valor é R$ 55 por hora em qualquer sala: 2 horas custam R$ 110, 3 horas R$ 165 e 4 horas R$ 220. Não há desconto por mais horas."
     },
     {
       id: 'total', question: 'Como calculo o valor total do ensaio?',
       aliases: ['valor total','total do ensaio','calcular valor','calculo','soma','quanto pago','2 horas','3 horas','4 horas','2h','3h','4h'],
-      answer: () => faqAnswer('Como calculo o valor total do ensaio?', '1 hora: R$ 55 (somente Sala 2). 2 horas: R$ 90. 3 horas: R$ 135. 4 horas: R$ 180.')
+      answer: () => "O valor é R$ 55 por hora em qualquer sala: 2 horas custam R$ 110, 3 horas R$ 165 e 4 horas R$ 220. Não há desconto por mais horas."
     },
     {
       id: 'payment', question: 'Como é feito o pagamento?',
       aliases: ['pagamento','pagar','pago','pix','cartao','credito','debito','forma de pagamento','pagar pelo site'],
-      answer: () => 'O site informa pagamento via PIX ou cartão, após o agendamento. É possível escolher o pagamento de 50% (sinal) ou 100% (integral). Atenção: o agendamento disponível nesta versão é demonstrativo; nenhum pagamento real é processado.'
+      answer: () => "Combine o pagamento diretamente com a equipe pelo WhatsApp. A política de reserva prevê PIX ou cartão, com sinal de 50% ou pagamento integral; o site não processa pagamentos."
     },
     {
       id: 'deposit', question: 'Posso pagar metade para reservar?',
       aliases: ['metade','50%','sinal','entrada','pagar metade','meio pagamento','pagamento parcial'],
-      answer: () => 'Sim. A política permite confirmar a reserva com pagamento de 50% (sinal) ou 100% (integral), via PIX ou cartão. Em caso de cancelamento fora do prazo gratuito ou não comparecimento, o sinal de 50% fica retido. Nesta versão demonstrativa, não há cobrança real.'
+      answer: () => 'Sim. A política permite confirmar a reserva com pagamento de 50% (sinal) ou 100% (integral), via PIX ou cartão. Em caso de cancelamento fora do prazo gratuito ou não comparecimento, o sinal de 50% fica retido. Combine a confirmação e o pagamento com a equipe pelo WhatsApp.'
     },
     {
       id: 'cancel', question: 'Qual é a regra de cancelamento?',
@@ -91,7 +83,7 @@
     {
       id: 'reservation', question: 'Como faço uma reserva?',
       aliases: ['reserva','reservar','agendar','agendamento','marcar ensaio','marcar horario','fazer reserva','quero ensaiar','como marco'],
-      answer: () => faqAnswer('Como faço uma reserva?', 'Escolha a sala, a data, a duração e um horário disponível. Depois, escolha o pagamento de 50% ou 100%.')
+      answer: () => "Preencha seu nome, banda ou artista, data e hora prevista de início no formulário. Envie a consulta pelo WhatsApp para confirmar a disponibilidade com a equipe."
     },
     {
       id: 'advance', question: 'Com quanto tempo de antecedência preciso reservar?',
@@ -101,7 +93,7 @@
     {
       id: 'availability', question: 'A Mel consegue consultar horários disponíveis?',
       aliases: ['disponibilidade','horario disponivel','horarios livres','tem vaga','tem horario','agenda livre','consultar agenda','vaga hoje','reservar agora'],
-      answer: () => 'Eu consigo explicar as regras de reserva, mas não consulto a disponibilidade em tempo real. O formulário e o Bunker Control desta versão são demonstrativos e ainda não estão conectados a uma agenda real.'
+      answer: () => "Consulte a disponibilidade pelo formulário do site, que abre uma mensagem no WhatsApp. Não consulto a agenda em tempo real."
     },
     {
       id: 'hours', question: 'Qual é o horário de funcionamento?',
@@ -111,22 +103,17 @@
     {
       id: 'duration', question: 'Quanto tempo posso reservar em cada sala?',
       aliases: ['duracao','tempo de ensaio','quantas horas','tempo posso','quanto tempo posso reservar','prazo para reservar','sala 1','sala 2','uma hora','1 hora','2 horas','3 horas','4 horas','1h','2h','3h','4h'],
-      answer: (q) => {
-        const n = normalize(q);
-        if (/sala 1|sala um/.test(n)) return 'A Sala 1 aceita reservas de 2 a 4 horas.';
-        if (/sala 2|sala dois/.test(n)) return 'A Sala 2 aceita reservas de 1 a 4 horas.';
-        return 'A Sala 1 aceita reservas de 2 a 4 horas. A Sala 2 aceita reservas de 1 a 4 horas.';
-      }
+      answer: () => "Não há duração mínima por sala nem limite fixo de 4 horas. Recomendamos ensaios de 2 horas; outros períodos dependem da disponibilidade e do horário de funcionamento."
     },
     {
       id: 'confirmation', question: 'Quando a reserva é confirmada?',
       aliases: ['confirmada','confirmar','confirmacao','confirmação','bloqueia agenda','bloqueio do horario','depois do pagamento'],
-      answer: () => 'A reserva é confirmada automaticamente após a confirmação do pagamento, e a agenda é bloqueada para a data e o horário escolhidos. Nesta versão do site, o fluxo é apenas uma simulação: não há pagamento nem reserva real.'
+      answer: () => "A equipe confirma a disponibilidade e orienta a reserva pelo WhatsApp. Enviar a consulta não confirma nem bloqueia um horário."
     },
     {
       id: 'weekly', question: 'Posso reservar um horário fixo toda semana?',
       aliases: ['toda semana','semanal','horario fixo','recorrente','recorrencia','ensaio fixo','ensaio frequente'],
-      answer: () => faqAnswer('Posso reservar um horário fixo toda semana?', 'Sim. O Bunker informa condições especiais para ensaios frequentes. Consulte a equipe para combinar a recorrência.')
+      answer: () => "Consulte a equipe pelo WhatsApp para combinar horários recorrentes."
     },
     {
       id: 'room-details', question: 'O que tem em cada sala?',
@@ -243,13 +230,13 @@
     {
       id: 'cookies', question: 'O site utiliza cookies?',
       aliases: ['cookies','cookie','rastreamento','analytics','google maps','spotify player','preferencias de cookies','preferências de cookies'],
-      answer: () => 'O site usa armazenamento local para preferências essenciais e da demonstração. Nesta versão, a política informa que não há cookies próprios de publicidade comportamental nem ferramentas próprias de analytics instaladas. Google Maps e players do Spotify dependem da autorização do visitante.',
+      answer: () => 'O site usa armazenamento local para preferências essenciais do site. Nesta versão, a política informa que não há cookies próprios de publicidade comportamental nem ferramentas próprias de analytics instaladas. Google Maps e players do Spotify dependem da autorização do visitante.',
       links: [{ label: 'Ler Política de Cookies', href: './politica-de-cookies.html' }]
     },
     {
       id: 'demo-data', question: 'O agendamento é real? Meus dados são enviados ao Bunker?',
       aliases: ['agendamento real','reserva real','dados enviados','envia meus dados','formulario demonstrativo','formulário demonstrativo','demonstracao','demonstração','pagamento real','cartao real'],
-      answer: () => 'Não nesta versão. O formulário e o Bunker Control são demonstrativos. Os dados ficam apenas no armazenamento local deste navegador; não são enviados ao estúdio ou a um servidor de reservas. Nenhum pagamento, reembolso ou cashback real é processado. Não informe dados pessoais reais.'
+      answer: () => 'O formulário abre o WhatsApp com os dados da consulta. Envie a mensagem para que a equipe receba o pedido. A consulta não confirma a reserva nem processa pagamentos.'
     },
     {
       id: 'mel', question: 'Quem é a Mel?',
